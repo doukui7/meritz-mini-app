@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>메리츠 주문표</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { color-scheme: light dark; --danger:#d93025; --muted:#777; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:12px; font:14px/1.45 system-ui,sans-serif; background:var(--tg-theme-bg-color,#fff); color:var(--tg-theme-text-color,#111); }
+    main { max-width:620px; margin:auto; }
+    section,.card { background:var(--tg-theme-secondary-bg-color,#f3f3f3); border-radius:12px; padding:12px; margin:0 0 12px; }
+    h1 { font-size:20px; margin:0 0 10px; } h2 { font-size:17px; margin:0 0 10px; }
+    label { display:block; margin:8px 0 3px; } input,select,button { width:100%; min-height:42px; border:1px solid #999; border-radius:8px; padding:8px; font:inherit; background:var(--tg-theme-bg-color,#fff); color:inherit; }
+    button { background:var(--tg-theme-button-color,#2481cc); color:var(--tg-theme-button-text-color,#fff); border:0; font-weight:700; }
+    button:disabled,input:disabled,select:disabled { opacity:.58; }
+    .required { color:var(--danger); font-weight:700; }
+    .once-input { background:#ffe1ea; color:#14110f; border:1.5px solid var(--danger); }
+    .daily-input { background:#fff; color:#14110f; border:2px solid var(--danger); }
+    .legend span { display:inline-block; padding:0 6px; border-radius:6px; color:#14110f; }
+    .computed { background:#ddd; color:#555; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .meta { display:grid; grid-template-columns:auto 1fr; gap:4px 10px; }
+    .badge { display:inline-block; width:auto; border-radius:999px; padding:2px 8px; background:var(--tg-theme-button-color,#2481cc); color:var(--tg-theme-button-text-color,#fff); }
+    .banner,.error { padding:10px; border-radius:8px; margin:8px 0; } .banner { background:#fff0b3; color:#5f4600; } .error { background:#ffd9d6; color:#7d1109; white-space:pre-wrap; }
+    .hidden { display:none !important; } .muted { color:var(--tg-theme-hint-color,var(--muted)); }
+    .row { border-top:1px solid #aaa; padding:10px 0; } .row:first-child { border-top:0; }
+    .row-head { display:flex; justify-content:space-between; gap:8px; } .row-head button { width:auto; min-height:32px; padding:4px 10px; background:#a22; }
+    .row-data { display:grid; grid-template-columns:1fr 1fr; gap:3px 8px; margin-top:6px; }
+    .note { font-weight:700; }
+    @media(max-width:380px) { body{padding:8px}.grid{grid-template-columns:1fr}.row-data{font-size:13px} }
+  </style>
+</head>
+<body>
+<main>
+  <h1>메리츠 수동 주문표</h1>
+  <div id="fatal" class="error hidden"></div>
+  <div id="app" class="hidden">
+    <section>
+      <label for="profile">계정</label><select id="profile"></select>
+      <div class="meta"><span>모드</span><span><b id="mode" class="badge"></b></span><span>거래일</span><span id="tradeDate"></span><span>생성 시각</span><span id="generatedAt"></span></div>
+      <div id="truncated" class="banner hidden">일부만 표시</div>
+      <div id="omitted" class="error hidden">행이 많아 휴대폰에서 편집할 수 없습니다 · PC에서 편집하세요</div>
+    </section>
+    <section id="editor">
+      <h2>수동 주문표</h2>
+      <p class="legend muted"><span class="once-input">연분홍 칸</span> 한 번 설정 · <span class="daily-input">흰 칸</span> 매일 입력</p>
+      <div class="grid">
+        <div><label class="required" for="baseAmount">기준금액</label><input id="baseAmount" class="once-input" inputmode="decimal"></div>
+        <div><label class="required" for="mySeed">나의 시드</label><input id="mySeed" class="once-input" inputmode="decimal"></div>
+      </div>
+      <div id="seedError" class="error hidden">기준금액과 나의 시드를 모두 입력하세요</div>
+      <div id="rows"></div>
+      <div class="card">
+        <h2>행 추가</h2>
+        <label class="required" for="symbol">종목</label><input id="symbol" class="daily-input" autocapitalize="characters">
+        <div class="grid">
+          <div><label class="required" for="side">매수/매도</label><select id="side" class="daily-input"><option>매수</option><option>매도</option></select></div>
+          <div><label class="required" for="orderType">주문유형</label><select id="orderType" class="daily-input"><option>시장가</option><option>지정가</option><option>LOC</option><option>MOO</option><option>MOC</option><option>TWAP</option></select></div>
+          <div><label class="required" for="price">가격</label><input id="price" class="daily-input" inputmode="decimal"></div>
+          <div><label class="required" for="baseQuantity">기준수량</label><input id="baseQuantity" class="daily-input" inputmode="numeric"></div>
+        </div>
+        <button id="add" type="button">행 추가</button>
+      </div>
+      <div id="formError" class="error hidden"></div>
+    </section>
+    <section><h2>스케줄</h2><div id="schedule"></div></section>
+    <section class="note">휴대폰은 주문표 입력·저장만 합니다. 발주는 PC의 시트주문·스케줄에서만 나갑니다.</section>
+    <div id="sendUnavailable" class="error hidden">텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다</div>
+  </div>
+</main>
+
+<script id="core">
+(function (root) {
+  "use strict";
+  async function decodeSnapshot(encoded) {
+    if (typeof encoded !== "string" || !encoded) throw new Error("snapshot is missing");
+    const padded = encoded.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((encoded.length + 3) % 4);
+    const binary = atob(padded);
+    const bytes = Uint8Array.from(binary, function (ch) { return ch.charCodeAt(0); });
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return JSON.parse(await new Response(stream).text());
+  }
+  function calculateQuantity(baseQuantity, baseAmount, mySeed) {
+    const quantity = Number(baseQuantity);
+    if (baseAmount === "" && mySeed === "") return Math.floor(quantity);
+    if (baseAmount === "" || mySeed === "") throw new Error("기준금액과 나의 시드를 모두 입력하세요");
+    return Math.floor(quantity * Number(mySeed) / Number(baseAmount));
+  }
+  function buildPayload(snapshot, profile, baseAmount, mySeed, rows) {
+    return {v:1, kind:"manual_table", base_version:snapshot.version, profile:profile, base_amount:baseAmount, my_seed:mySeed,
+      rows:rows.map(function (row) { return {symbol:row.symbol, side:row.side, order_type:row.order_type, price:row.price, base_quantity:row.base_quantity}; })};
+  }
+  root.MiniCore = {decodeSnapshot:decodeSnapshot, calculateQuantity:calculateQuantity, buildPayload:buildPayload};
+})(globalThis);
+</script>
+<script>
+(function () {
+  "use strict";
+  const MISSING = "PC에서 받은 주문표 정보가 없습니다 · 봇에서 '주문표 열기'로 다시 여세요";
+  const $ = function (id) { return document.getElementById(id); };
+  let snapshot, currentProfile, rows = [];
+  const webApp = globalThis.Telegram && Telegram.WebApp;
+  function showError(target, message) { target.textContent = message; target.classList.remove("hidden"); }
+  function hide(target) { target.classList.add("hidden"); }
+  function setEditing(enabled) { $("editor").querySelectorAll("input,select,button").forEach(function (el) { el.disabled = !enabled; }); }
+  function validateRow(row) {
+    if (!row.symbol.trim()) throw new Error("종목을 입력하세요");
+    const price = Number(row.price); if (row.price === "" || !Number.isFinite(price) || price < 0) throw new Error("가격은 0 이상의 숫자여야 합니다");
+    const qty = Number(row.base_quantity); if (!Number.isFinite(qty) || qty <= 0) throw new Error("기준수량은 0보다 커야 합니다");
+  }
+  function seedValues() { return {base:$("baseAmount").value.trim(), mine:$("mySeed").value.trim()}; }
+  function renderRows() {
+    const values = seedValues(); $("rows").replaceChildren(); hide($("seedError"));
+    rows.forEach(function (row, index) {
+      let calculated;
+      try { calculated = MiniCore.calculateQuantity(row.base_quantity, values.base, values.mine); }
+      catch (error) { calculated = "-"; showError($("seedError"), error.message); }
+      const card = document.createElement("div"); card.className = "row";
+      const head = document.createElement("div"); head.className = "row-head";
+      const title = document.createElement("b"); title.textContent = row.symbol + " · " + row.side;
+      const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "삭제"; remove.addEventListener("click", function () { rows.splice(index, 1); renderRows(); });
+      head.append(title, remove);
+      const data = document.createElement("div"); data.className = "row-data computed";
+      [["주문유형",row.order_type],["가격",row.price],["기준수량",row.base_quantity],["계산수량",calculated === 0 ? "0주 · 발주 안 함" : calculated + "주"]].forEach(function (pair) { const a=document.createElement("span"),b=document.createElement("span"); a.textContent=pair[0]; b.textContent=pair[1]; data.append(a,b); });
+      card.append(head,data); $("rows").append(card);
+    });
+  }
+  function selectProfile(name) {
+    currentProfile = snapshot.profiles.find(function (profile) { return profile.name === name; });
+    if (!currentProfile) throw new Error("계정 정보를 찾을 수 없습니다");
+    $("mode").textContent = currentProfile.execution_mode === "real" ? "실제" : "가상";
+    const table = currentProfile.manual_table || {};
+    $("tradeDate").textContent = table.trade_date || snapshot.trade_date;
+    $("baseAmount").value = table.base_amount == null ? "" : String(table.base_amount);
+    $("mySeed").value = table.my_seed == null ? "" : String(table.my_seed);
+    rows = (table.rows || []).map(function (row) { return {symbol:String(row.symbol || "").toUpperCase(),side:String(row.side || ""),order_type:String(row.order_type || ""),price:String(row.price == null ? "" : row.price),base_quantity:String(row.base_quantity == null ? "" : row.base_quantity)}; });
+    $("omitted").classList.toggle("hidden", !currentProfile.rows_omitted); setEditing(!currentProfile.rows_omitted); renderRows(); updateMainButton();
+  }
+  function updateMainButton() { if (webApp && webApp.MainButton) currentProfile && !currentProfile.rows_omitted ? webApp.MainButton.enable() : webApp.MainButton.disable(); }
+  function renderSchedule() {
+    $("schedule").replaceChildren(); const items = snapshot.schedule || [];
+    if (!items.length) { $("schedule").textContent = "표시할 스케줄이 없습니다"; return; }
+    items.forEach(function (item) { const card=document.createElement("div"); card.className="row-data row"; [["전략명",item.name],["계정",item.profile],["전략",item.task],["실행시간(KST)",item.time],["현재상태",item.status]].forEach(function(pair){const a=document.createElement("span"),b=document.createElement("span");a.textContent=pair[0];b.textContent=pair[1] == null ? "" : String(pair[1]);card.append(a,b);}); $("schedule").append(card); });
+  }
+  function addRow() {
+    hide($("formError")); const row={symbol:$("symbol").value.trim().toUpperCase(),side:$("side").value,order_type:$("orderType").value,price:$("price").value.trim(),base_quantity:$("baseQuantity").value.trim()};
+    try { validateRow(row); rows.push(row); $("symbol").value=$("price").value=$("baseQuantity").value=""; renderRows(); } catch(error) { showError($("formError"), error.message); }
+  }
+  function save() {
+    hide($("formError"));
+    try {
+      rows.forEach(validateRow); const values=seedValues(); MiniCore.calculateQuantity(1,values.base,values.mine);
+      const json=JSON.stringify(MiniCore.buildPayload(snapshot,currentProfile.name,values.base,values.mine,rows));
+      if (new TextEncoder().encode(json).length > 4096) throw new Error("주문표가 너무 큽니다(4096바이트 초과) · 행을 줄이세요");
+      webApp.sendData(json);
+    } catch(error) { showError($("formError"), error.message); }
+  }
+  async function start() {
+    try {
+      const match=location.hash.match(/^#s=([^&]+)$/); if (!match) throw new Error(MISSING);
+      snapshot=await MiniCore.decodeSnapshot(match[1]); if (!snapshot || !Array.isArray(snapshot.profiles) || !snapshot.profiles.length) throw new Error(MISSING);
+      $("generatedAt").textContent=snapshot.generated_at; $("truncated").classList.toggle("hidden",!snapshot.truncated);
+      snapshot.profiles.forEach(function(profile){const option=document.createElement("option"); option.value=profile.name; option.textContent=profile.alias ? profile.name+" · "+profile.alias : profile.name; $("profile").append(option);});
+      $("profile").addEventListener("change",function(){selectProfile(this.value);}); $("baseAmount").addEventListener("input",renderRows); $("mySeed").addEventListener("input",renderRows); $("symbol").addEventListener("input",function(){this.value=this.value.toUpperCase();}); $("add").addEventListener("click",addRow);
+      renderSchedule(); selectProfile(snapshot.profiles[0].name); $("app").classList.remove("hidden");
+      const canSend=webApp && typeof webApp.sendData === "function" && webApp.initData;
+      if (!canSend) { showError($("sendUnavailable"),"텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다"); if(webApp&&webApp.MainButton) webApp.MainButton.disable(); }
+      else { webApp.MainButton.setText("PC에 저장"); webApp.MainButton.onClick(save); webApp.MainButton.show(); updateMainButton(); }
+    } catch(error) { showError($("fatal"),MISSING + (error.message && error.message !== MISSING ? "\n" + error.message : "")); }
+  }
+  if (webApp) { webApp.ready(); webApp.expand(); }
+  start();
+})();
+</script>
+</body>
+</html>

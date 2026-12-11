@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
   <title>메리츠 주문표</title>
+  <script>window.__MERITZ_LAUNCH_HASH__ = location.hash;</script>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root { color-scheme:light dark; --accent:var(--tg-theme-button-color,#3390ec); --accent-text:var(--tg-theme-button-text-color,#fff); --surface:var(--tg-theme-secondary-bg-color,#f4f4f5); --card:var(--tg-theme-bg-color,#fff); --text:var(--tg-theme-text-color,#171717); --hint:var(--tg-theme-hint-color,#71717a); --danger:#df2f45; --buy:#e5484d; --sell:#3390ec; --amber:#a16207; }
@@ -99,6 +100,14 @@
 <script id="core">
 (function (root) {
   "use strict";
+  // 텔레그램은 버튼 주소의 해시 뒤에 "&tgWebAppData=..." 같은 실행 정보를 덧붙인다.
+  function snapshotParam(hash) {
+    const text = String(hash || "").replace(/^#/, "");
+    for (const part of text.split("&")) {
+      if (part.slice(0, 2) === "s=" && part.length > 2) return part.slice(2);
+    }
+    return "";
+  }
   async function decodeSnapshot(encoded) {
     if (typeof encoded !== "string" || !encoded) throw new Error("snapshot is missing");
     const padded = encoded.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((encoded.length + 3) % 4);
@@ -117,7 +126,7 @@
     return {v:1, kind:"manual_table", base_version:snapshot.version, profile:profile, base_amount:baseAmount, my_seed:mySeed,
       rows:rows.map(function (row) { return {symbol:row.symbol, side:row.side, order_type:row.order_type, price:row.price, base_quantity:row.base_quantity}; })};
   }
-  root.MiniCore = {decodeSnapshot:decodeSnapshot, calculateQuantity:calculateQuantity, buildPayload:buildPayload};
+  root.MiniCore = {snapshotParam:snapshotParam, decodeSnapshot:decodeSnapshot, calculateQuantity:calculateQuantity, buildPayload:buildPayload};
 })(globalThis);
 </script>
 <script>
@@ -185,8 +194,8 @@
   }
   async function start() {
     try {
-      const match=location.hash.match(/^#s=([^&]+)$/); if (!match) throw new Error(MISSING);
-      snapshot=await MiniCore.decodeSnapshot(match[1]); if (!snapshot || !Array.isArray(snapshot.profiles) || !snapshot.profiles.length) throw new Error(MISSING);
+      const encoded=MiniCore.snapshotParam(window.__MERITZ_LAUNCH_HASH__ || location.hash); if (!encoded) throw new Error(MISSING);
+      snapshot=await MiniCore.decodeSnapshot(encoded); if (!snapshot || !Array.isArray(snapshot.profiles) || !snapshot.profiles.length) throw new Error(MISSING);
       $("generatedAt").textContent=snapshot.generated_at; $("truncated").classList.toggle("hidden",!snapshot.truncated);
       snapshot.profiles.forEach(function(profile){const option=document.createElement("option"); option.value=profile.name; option.textContent=profile.alias ? profile.name+" · "+profile.alias : profile.name; $("profile").append(option);});
       $("profile").addEventListener("change",function(){selectProfile(this.value);}); $("baseAmount").addEventListener("input",renderRows); $("mySeed").addEventListener("input",renderRows); $("symbol").addEventListener("input",function(){this.value=this.value.toUpperCase();}); $("add").addEventListener("click",addRow);

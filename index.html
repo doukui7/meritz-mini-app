@@ -21,8 +21,8 @@ button:disabled,input:disabled,select:disabled{opacity:.58}
 .meta{display:flex;align-items:center;gap:4px;margin-top:6px;color:var(--mut);font-size:13px;flex-wrap:wrap}
 #dirty{margin-left:auto;padding:2px 8px;border-radius:99px;white-space:nowrap;font-size:12px;font-weight:700;background:var(--card)}
 #dirty.changed{color:var(--warn)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
-.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 4px;font:inherit;font-weight:600;color:var(--mut);min-height:44px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:6px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:12px 2px;font:inherit;font-size:15px;font-weight:600;color:var(--mut);min-height:44px;cursor:pointer}
 .tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc)}
 main{padding:12px max(16px,env(safe-area-inset-left,0px)) 96px;flex:1}
 h2{font-size:18px;margin:22px 0 10px}
@@ -57,6 +57,7 @@ h2:first-child{margin-top:4px}
 .fb{grid-column:span 3;display:flex;gap:8px;justify-content:flex-end}.fb .btn{flex:1}
 .btn{font:inherit;font-weight:700;border-radius:12px;min-height:48px;padding:0 14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.btns .btn{flex:1}
 .cnt{font-size:14px;color:var(--mut);font-weight:500}
 .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 2px}
 .item.on{background:var(--card);border-radius:12px;padding-inline:10px}
@@ -73,27 +74,71 @@ h2:first-child{margin-top:4px}
 .note{font-size:13px;color:var(--mut)}
 .safety-note{padding:10px 12px;color:var(--warn);background:light-dark(#fff4d6,#2e2410);border-radius:12px;font-weight:700;font-size:13px;margin-top:16px}
 .save-hint{margin-top:8px}
+.msg{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px}
+.msg.err{background:light-dark(#fde8e6,#3a1915);color:var(--bad)}
+.msg.warn{background:light-dark(#fff4d6,#2e2410);color:var(--warn)}
+.strat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.strat button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.strat button[aria-checked=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.strat button:disabled{opacity:.45;cursor:not-allowed}
+.pform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.pform h3{grid-column:1/-1;margin:6px 0 0;font-size:15px;color:var(--acc)}
+.pform h3:first-child{margin-top:0}
+.pform label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
+.pform .req>label{color:var(--req)}
+.pform .req input:not([type=checkbox]),.pform .req select{border:1.5px solid var(--req);background:var(--once);color:#14110f}
+.pform .req input[type=time]{min-width:0}
+.pform .req input:disabled,.pform .req select:disabled{background:var(--card);border:1px dashed var(--line);color:var(--mut)}
+.pform .wide{grid-column:1/-1}
+.symrow{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.symrow:last-of-type{border-bottom:0}
+.pform label.ck{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--req);font-weight:600;margin:0}
+.ck input{width:22px;height:22px;min-height:0;accent-color:var(--req);flex:none}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;background:var(--card);border-radius:14px;padding:14px}
+.sum div span{display:block;font-size:13px;color:var(--mut)}.sum div b{font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sum .wide{grid-column:1/-1}.sum .wide b{font-size:15px;font-weight:600}
+.pos{color:var(--bad)}.neg{color:var(--acc)}
+.sum b span{display:inline;font-size:inherit;color:inherit}.sum b .pos{color:var(--bad)}.sum b .neg{color:var(--acc)}.sum b .note{font-size:13px;font-weight:400;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.ckc input{width:22px;height:22px;min-height:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 .sched{display:grid;gap:10px}
-.job{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.job .tt{font-weight:700;font-variant-numeric:tabular-nums}
+.job{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.job.auto{background:var(--card)}
+.job .tt{font-weight:700;font-variant-numeric:tabular-nums;padding-left:4px}
+.job input[type=time]{padding:6px 8px;min-height:44px}
 .job .t{font-weight:700}.job .s{font-size:13px;color:var(--mut)}
 .badge{font-size:12px;padding:3px 8px;border-radius:99px;white-space:nowrap;background:var(--card);color:var(--mut)}
-.badge.ok{color:var(--ok)}.badge.bad{color:var(--bad)}.badge.warn{color:var(--warn)}
+.badge.ok{color:var(--ok)}.badge.bad{color:var(--bad)}.badge.warn{color:var(--warn)}.badge.acc{color:var(--acc)}
+.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;min-height:32px}
+.rm{background:none;border:1px solid var(--line);border-radius:8px;color:var(--bad);font:inherit;font-size:13px;min-height:44px;padding:0 10px;cursor:pointer}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+dt{color:var(--mut);font-size:14px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+pre{background:var(--card);border-radius:12px;padding:12px;font-size:13px;max-height:280px;overflow:auto;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--acc)}
+.meter.over i{background:var(--bad)}
 .steps{list-style:none;counter-reset:s;padding:0;margin:0}
 .steps li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(s);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-weight:700}
 .steps span{color:var(--mut);font-size:15px}
 .faq{display:block;margin:0}
-.faq dt{font-weight:700;margin-top:10px}.faq dd{margin:2px 0 8px;color:var(--mut);font-size:15px}
-@media(max-width:420px){.job{grid-template-columns:64px minmax(0,1fr)}.job .badge{grid-column:2;justify-self:start}}
-@media(max-width:360px){header{padding-left:10px;padding-right:10px}main{padding-left:10px;padding-right:10px}.row .c2,.row .c3{grid-column:span 6}.calc,.fb{grid-column:span 6}.ratio b{font-size:28px}}
+.faq dt{font-weight:700;margin-top:10px;color:var(--ink);font-size:16px}.faq dd{margin:2px 0 8px;color:var(--mut);font-size:15px;font-weight:400}
+@media(max-width:480px){.job{grid-template-columns:142px minmax(0,1fr)}.job .badge{grid-column:2;justify-self:start}}
+@media(max-width:360px){header{padding-left:10px;padding-right:10px}main{padding-left:10px;padding-right:10px}.row .c2,.row .c3{grid-column:span 6}.calc,.fb{grid-column:span 6}.ratio b{font-size:28px}.tabs button{font-size:14px}.pform{grid-template-columns:minmax(0,1fr)}.symrow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.tabs button{transition:color .15s,border-color .15s}}
 </style></head><body><div id="fatal" class="error hidden" role="alert"></div><div id="app" class="app hidden">
 <header><div class="acct"><select id="profile" aria-label="계정"></select><b id="mode" class="chip" aria-label="주문 실행 방식"></b></div><div class="meta">거래일 <span id="tradeDate"></span><span>·</span><span id="generatedAt"></span> 기준 <span id="dirty">변경 없음</span></div>
-<nav class="tabs" role="tablist"><button type="button" role="tab" id="t-order" aria-selected="true" data-v="order">주문표</button><button type="button" role="tab" id="t-sched" aria-selected="false" data-v="sched">스케줄</button><button type="button" role="tab" id="t-guide" aria-selected="false" data-v="guide">사용법</button></nav></header>
+<nav class="tabs" role="tablist"><button type="button" role="tab" id="t-order" aria-selected="true" data-v="order">전략</button><button type="button" role="tab" id="t-acct" aria-selected="false" data-v="acct">계좌</button><button type="button" role="tab" id="t-sched" aria-selected="false" data-v="sched">스케줄</button><button type="button" role="tab" id="t-link" aria-selected="false" data-v="link">연동</button><button type="button" role="tab" id="t-guide" aria-selected="false" data-v="guide">사용법</button></nav></header>
 <main>
-<div id="sendUnavailable" class="error hidden" role="alert">텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다</div><div id="stale" class="banner hidden" role="alert"></div><div id="truncated" class="banner hidden">일부만 표시 · 스케줄 또는 일부 계정의 행이 빠졌습니다</div><div id="omitted" class="error hidden">행이 많아 휴대폰에서 편집할 수 없습니다 · PC에서 편집하세요</div>
-<section id="v-order"><div id="editor">
+<div id="sendUnavailable" class="error hidden" role="alert">텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다</div><div id="truncated" class="banner hidden">일부만 표시 · 스케줄 또는 일부 계정의 행이 빠졌습니다</div><div id="saveError" class="error hidden" role="alert"></div>
+<section id="v-order">
+<div class="strat" id="strat" role="radiogroup" aria-label="전략"></div>
+<p class="note" id="stratNote"></p>
+<div id="params"></div>
+<div id="v-sheet"><div id="stale" class="banner hidden" role="alert"></div><div id="omitted" class="error hidden">행이 많아 휴대폰에서 편집할 수 없습니다 · PC에서 편집하세요</div><div id="editor">
 <div class="seed"><div class="grid"><div><label for="baseAmount">기준금액</label><input id="baseAmount" inputmode="decimal" placeholder="예: 100,000,000"><div id="baseAmountFmt" class="fmt"></div></div><div><label for="mySeed">나의 시드</label><input id="mySeed" inputmode="decimal" placeholder="예: 30,000,000"><div id="mySeedFmt" class="fmt"></div></div></div><div class="ratio"><small>수량 = 기준수량 × 나의 시드 ÷ 기준금액 (내림)</small><b id="seedRatio">×1</b></div></div>
 <div id="seedError" class="error hidden">기준금액과 나의 시드를 모두 입력하세요</div>
 <h2 id="formTitle">주문 입력</h2>
@@ -103,23 +148,58 @@ h2:first-child{margin-top:4px}
 <h2 id="ordersHeading">주문표 0건</h2><div id="rows"></div><div id="undo" class="hidden"><span></span><button type="button">되돌리기</button></div>
 </div>
 <p class="note">추가한 주문은 날짜가 지나도, 다시 저장해도 지워지지 않고 직접 삭제할 때만 빠집니다. 0주 행은 발주하지 않으며, 발주는 오늘 거래일로 저장한 주문표만 PC 스케줄에서 나갑니다.</p>
-<div class="safety-note">휴대폰은 주문표 입력·저장만 합니다. 발주는 PC의 시트주문·스케줄에서만 나갑니다.</div><div class="note save-hint">저장은 텔레그램 하단의 'PC에 저장' 버튼으로 합니다. 저장하면 이 창이 닫히고 봇이 결과를 답장합니다.</div>
+<div class="safety-note">휴대폰은 주문표 입력·저장만 합니다. 발주는 PC의 시트주문·스케줄에서만 나갑니다.</div></div>
+<div class="note save-hint">저장은 텔레그램 하단의 'PC에 저장' 버튼으로 합니다. 저장하면 이 창이 닫히고 봇이 결과를 답장합니다.</div>
 </section>
-<section id="v-sched" hidden><h2 id="scheduleSummary">스케줄 · 0건</h2><div class="sched" id="schedule"></div><p class="note">읽기 전용입니다. 스케줄 편집과 실제/가상 전환은 PC에서만 합니다.</p></section>
+<section id="v-acct" hidden>
+<div class="btns"><button type="button" class="btn" id="acClose">닫고 대화창에서 '잔고' 누르기</button></div>
+<div id="acState"></div>
+<div class="sum" id="acSum"></div>
+<h2>보유종목</h2><div id="acHoldBox"></div>
+<h2>미체결 <span class="cnt" id="pdCnt"></span></h2>
+<div class="btns"><button type="button" class="btn" disabled>전체 선택</button><button type="button" class="btn" disabled title="취소 주문은 PC에서만 냅니다">선택 미체결 취소</button></div>
+<div id="acPendBox"></div>
+<p class="note">선택 미체결 취소는 브로커 주문이라 PC 화면에서만 실행합니다. 취소는 PC에서만 하고, 폰에서는 조회만 합니다.</p>
+<h2>최근 5거래일 체결</h2><div id="acFillBox"></div>
+<p class="note">값은 PC가 메리츠에 마지막으로 조회한 시점(기준시간) 기준입니다. 이 화면은 PC에 새 조회를 요청할 수 없습니다 · 최신 값은 대화창에서 '잔고'·'미체결'·'체결' 버튼을 누르면 답장으로 옵니다. 조회가 실패하면 빈 표 대신 "조회 실패"와 원인을 표시합니다.</p>
+<p class="note">PC가 대화창 맨 위에 고정한 [현황] 메시지 하나를 상황이 바뀔 때마다 고쳐 씁니다. 체결·손절·오류는 별도 알림으로 바로 옵니다.</p>
+</section>
+<section id="v-sched" hidden>
+<h2 id="scheduleSummary">오늘 스케줄 · 0건</h2><div id="schedOmitted" class="banner hidden">일부만 표시 · 용량 때문에 스케줄 목록이 생략되었습니다</div><div class="sched" id="schedule"></div>
+<h2>스케줄 추가</h2>
+<div class="row"><div class="c2"><label for="nt">시각 (KST)</label><input id="nt" type="time" value="22:20"></div><div class="c2"><label for="na">계정</label><select id="na"></select></div><div class="c2"><label>작업</label><input value="시트주문" disabled></div></div>
+<button type="button" class="btn" id="addJob" style="width:100%">스케줄 추가</button>
+<p class="note">휴대폰에서는 시트주문 스케줄만 추가하고, 수동 스케줄의 시각만 바꿉니다. 자동 행과 삭제, 실제/가상 전환은 PC에서만 합니다. 저장은 텔레그램 하단의 'PC에 저장' 버튼으로 합니다.</p>
+</section>
+<section id="v-link" hidden>
+<h2>PC 연동</h2>
+<p class="note">PC 프로그램을 켜면 알림 봇으로 자동 연결됩니다. 연동 코드를 입력할 필요가 없습니다.</p>
+<h2>동기화 상태</h2>
+<dl><dt>PC 상태 버전</dt><dd id="ver"></dd><dt>주문표 거래일</dt><dd id="tdate"></dd><dt>오늘 (미국 ET)</dt><dd id="today"></dd><dt>생성 시각</dt><dd id="gen"></dd><dt>연결 상태</dt><dd id="linkState"></dd></dl>
+<h2>PC로 보낼 데이터 <span class="cnt" id="payloadFor"></span></h2>
+<div class="meter" id="meter"><i></i></div>
+<p class="note" id="bytes"></p>
+<pre id="payload"></pre>
+<p class="note">이 페이지는 PC나 메리츠 서버에 접속하지 않습니다. 텔레그램 하단 'PC에 저장' 버튼으로만 같은 데이터가 PC에 전달되고, 버전이 다르면 PC가 거부합니다.</p>
+</section>
 <section id="v-guide" hidden><h2>텔레그램에서 쓰는 법</h2>
 <ol class="steps">
 <li><b>알림 봇 정보 저장</b><span>PC 메리츠 앱의 로그인 탭 '텔레그램 정보'에 알림 봇의 Bot Token과 Chat ID를 넣고 저장합니다. 처음 한 번만 하면 됩니다.</span></li>
 <li><b>PC를 켜면 자동 연결</b><span>PC 프로그램을 켜면 자동으로 텔레그램에 연결되고, 봇이 "메리츠 PC가 켜져 연결되었습니다" 메시지와 '주문표 열기' 버튼을 보냅니다.</span></li>
-<li><b>주문표 열기</b><span>봇이 보낸 '주문표 열기' 버튼을 누르면 이 화면이 열립니다. PC의 최신 주문표와 스케줄이 담겨 열립니다.</span></li>
-<li><b>한 건씩 추가</b><span>종목·구분·유형·가격·기준수량을 넣고 '주문표에 추가'를 누릅니다. 위쪽 시드 계산기에 기준금액과 나의 시드를 넣으면 수량이 내림으로 계산됩니다. 0주 행은 발주하지 않습니다.</span></li>
-<li><b>PC에 저장</b><span>화면 하단 텔레그램 'PC에 저장' 버튼을 누르면 주문표가 PC로 전송되고 창이 닫힙니다. PC가 검증해 결과를 봇 메시지로 답장합니다.</span></li>
-<li><b>발주는 PC가</b><span>실제 주문은 PC 스케줄이 정한 시각에만 나갑니다. 폰에서는 발주하지 않고, 실제/가상 전환도 PC에서만 합니다.</span></li>
+<li><b>주문표 열기</b><span>봇이 보낸 '주문표 열기' 버튼을 누르면 이 화면이 열립니다. PC의 최신 주문표·전략·계좌·스케줄이 담겨 열립니다.</span></li>
+<li><b>전략 탭</b><span>계정을 고르고 전략 칩을 눌러 전략을 바꾸거나 설정 값을 고칩니다. 시트주문은 종목·구분·유형·가격·기준수량을 넣고 '주문표에 추가'를 누릅니다. 시드 계산기에 기준금액과 나의 시드를 넣으면 수량이 내림으로 계산되고 0주 행은 발주하지 않습니다.</span></li>
+<li><b>계좌 탭</b><span>PC가 마지막으로 조회한 잔고·보유종목·미체결·최근 5거래일 체결을 봅니다. 조회만 하며, 최신 값은 대화창의 '잔고'·'미체결'·'체결' 버튼으로 받습니다. 취소는 PC에서만 합니다.</span></li>
+<li><b>스케줄 탭</b><span>오늘 스케줄을 보고 수동 스케줄(시트주문)의 시각을 바꾸거나 시트주문 스케줄을 추가합니다. 자동 행과 전략이 시각을 관리하는 행은 전략 설정에서 바꿉니다.</span></li>
+<li><b>PC에 저장</b><span>전략 탭 또는 스케줄 탭에서 화면 하단 텔레그램 'PC에 저장' 버튼을 누르면 현재 탭의 변경이 PC로 전송되고 창이 닫힙니다. 한 번에 한 종류만 저장하며, 다른 탭의 변경은 저장되지 않습니다. PC가 검증해 결과를 봇 메시지로 답장합니다.</span></li>
+<li><b>발주는 PC가</b><span>실제 주문은 PC 스케줄이 정한 시각에만 나갑니다. 폰에서는 발주·취소·감시 시작을 하지 않고, 실제/가상 전환도 PC에서만 합니다.</span></li>
 </ol>
 <h2>이럴 때는</h2>
 <dl class="faq">
 <dt>"버전이 달라 거부됨" 답이 와요</dt><dd>PC나 다른 화면에서 먼저 바뀐 내용이 있습니다. 봇이 다시 보낸 '주문표 열기' 버튼으로 다시 열어 입력하세요.</dd>
 <dt>봇이 대답하지 않아요</dt><dd>PC가 꺼졌거나 메리츠 앱이 닫힌 상태입니다. PC에서 프로그램을 켜 주세요.</dd>
 <dt>'주문표 열기' 버튼이 없어요</dt><dd>봇 대화창에 '메뉴'를 보내면 새 버튼을 받습니다.</dd>
+<dt>계좌가 "아직 조회하지 않음"이에요</dt><dd>PC가 아직 그 계정을 조회하지 않은 상태입니다. 대화창에서 '잔고'를 누르면 PC가 조회해 답장합니다.</dd>
+<dt>골드 전략이 눌리지 않아요</dt><dd>관리자 전용 전략입니다. 관리자로 인증된 PC에서만 설정할 수 있습니다.</dd>
 </dl></section>
 </main></div>
 <script id="core">
@@ -155,19 +235,272 @@ h2:first-child{margin-top:4px}
   root.MiniCore = {snapshotParam:snapshotParam, decodeSnapshot:decodeSnapshot, calculateQuantity:calculateQuantity, buildPayload:buildPayload};
 })(globalThis);
 </script>
+<script id="schema" type="application/json">{"breakout":[{"group":"돌파 조건","key":"symbol","label":"종목","type":"symbol"},{"allow_blank":true,"group":"돌파 조건","key":"line_price","label":"기준 가격($)","min":0,"type":"number"},{"allow_blank":true,"group":"매수","key":"buy_amount","label":"매수 금액($)","min":0,"type":"number"},{"group":"매수","key":"buy_order_type","label":"매수 주문방식","options":[["LIMIT","지정가"],["LOC","LOC"],["MOC","MOC"]],"type":"select"},{"group":"매수","key":"buy_loc_pct","label":"매수 LOC +%","type":"number"},{"group":"매수","key":"buy_tick","label":"지정가 매수 +틱","min":0,"type":"int"},{"allow_blank":true,"group":"매도","key":"sell_qty","label":"매도 수량","min":0,"type":"int"},{"group":"매도","key":"sell_order_type","label":"매도 주문방식","options":[["LIMIT","지정가"],["LOC","LOC"],["MOC","MOC"]],"type":"select"},{"group":"매도","key":"sell_loc_pct","label":"매도 LOC -%","type":"number"},{"group":"매도","key":"sell_tick","label":"지정가 매도 -틱","min":0,"type":"int"},{"group":"실행시간","key":"schedule_time_mode","label":"실행시간 방식","options":[["market_close","장마감 -N분"],["fixed","고정 시간"]],"type":"select"},{"group":"실행시간","key":"schedule_minutes_before","label":"장 마감 전(분)","max":600,"min":0,"type":"int"},{"group":"실행시간","key":"schedule_time","label":"고정 실행시각(KST)","type":"time"}],"gold":[{"group":"투자금","key":"sizing_mode","label":"투자금 방식","options":[["simple","단리"],["compound","복리"]],"type":"select"},{"group":"투자금","key":"capital","label":"투자금액($, 단리)","min":0,"type":"number"},{"group":"시가매도","key":"open_sell_enabled","label":"시가매도 사용","type":"bool"},{"group":"시가매도","key":"open_sell.start_time","label":"시작 시각(KST)","type":"time"},{"group":"시가매도","key":"open_sell.end_time","label":"종료 시각(KST)","type":"time"},{"group":"시가매도","key":"open_sell.slices","label":"분할 횟수","max":1000,"min":2,"type":"int"},{"group":"시가매도","key":"open_sell.split_weight","label":"분할 매도 비중(%)","max":100,"min":0,"type":"number"},{"group":"시가매도","key":"open_sell.split_price","label":"분할 가격(bid 대비)","options":[["-5%","-5%"],["-4.9%","-4.9%"],["-4.8%","-4.8%"],["-4.7%","-4.7%"],["-4.6%","-4.6%"],["-4.5%","-4.5%"],["-4.4%","-4.4%"],["-4.3%","-4.3%"],["-4.2%","-4.2%"],["-4.1%","-4.1%"],["-4%","-4%"],["-3.9%","-3.9%"],["-3.8%","-3.8%"],["-3.7%","-3.7%"],["-3.6%","-3.6%"],["-3.5%","-3.5%"],["-3.4%","-3.4%"],["-3.3%","-3.3%"],["-3.2%","-3.2%"],["-3.1%","-3.1%"],["-3%","-3%"],["-2.9%","-2.9%"],["-2.8%","-2.8%"],["-2.7%","-2.7%"],["-2.6%","-2.6%"],["-2.5%","-2.5%"],["-2.4%","-2.4%"],["-2.3%","-2.3%"],["-2.2%","-2.2%"],["-2.1%","-2.1%"],["-2%","-2%"],["-1.9%","-1.9%"],["-1.8%","-1.8%"],["-1.7%","-1.7%"],["-1.6%","-1.6%"],["-1.5%","-1.5%"],["-1.4%","-1.4%"],["-1.3%","-1.3%"],["-1.2%","-1.2%"],["-1.1%","-1.1%"],["-1%","-1%"],["-0.9%","-0.9%"],["-0.8%","-0.8%"],["-0.7%","-0.7%"],["-0.6%","-0.6%"],["-0.5%","-0.5%"],["-0.4%","-0.4%"],["-0.3%","-0.3%"],["-0.2%","-0.2%"],["-0.1%","-0.1%"],["-0%","-0%"],["+0%","+0%"],["+0.1%","+0.1%"],["+0.2%","+0.2%"],["+0.3%","+0.3%"],["+0.4%","+0.4%"],["+0.5%","+0.5%"],["+0.6%","+0.6%"],["+0.7%","+0.7%"],["+0.8%","+0.8%"],["+0.9%","+0.9%"],["+1%","+1%"],["+1.1%","+1.1%"],["+1.2%","+1.2%"],["+1.3%","+1.3%"],["+1.4%","+1.4%"],["+1.5%","+1.5%"],["+1.6%","+1.6%"],["+1.7%","+1.7%"],["+1.8%","+1.8%"],["+1.9%","+1.9%"],["+2%","+2%"],["+2.1%","+2.1%"],["+2.2%","+2.2%"],["+2.3%","+2.3%"],["+2.4%","+2.4%"],["+2.5%","+2.5%"],["+2.6%","+2.6%"],["+2.7%","+2.7%"],["+2.8%","+2.8%"],["+2.9%","+2.9%"],["+3%","+3%"],["+3.1%","+3.1%"],["+3.2%","+3.2%"],["+3.3%","+3.3%"],["+3.4%","+3.4%"],["+3.5%","+3.5%"],["+3.6%","+3.6%"],["+3.7%","+3.7%"],["+3.8%","+3.8%"],["+3.9%","+3.9%"],["+4%","+4%"],["+4.1%","+4.1%"],["+4.2%","+4.2%"],["+4.3%","+4.3%"],["+4.4%","+4.4%"],["+4.5%","+4.5%"],["+4.6%","+4.6%"],["+4.7%","+4.7%"],["+4.8%","+4.8%"],["+4.9%","+4.9%"],["+5%","+5%"]],"type":"select"},{"group":"시가매도","key":"open_sell.final_weight","label":"최종 주문 비중(%)","max":100,"min":0,"type":"number"},{"group":"시가매도","key":"open_sell.final_order_type","label":"최종 주문 형태","options":[["지정가","지정가"],["MOO","MOO"]],"type":"select"},{"group":"시가매도","key":"open_sell.final_price","label":"최종 가격(bid 대비)","options":[["-5%","-5%"],["-4.9%","-4.9%"],["-4.8%","-4.8%"],["-4.7%","-4.7%"],["-4.6%","-4.6%"],["-4.5%","-4.5%"],["-4.4%","-4.4%"],["-4.3%","-4.3%"],["-4.2%","-4.2%"],["-4.1%","-4.1%"],["-4%","-4%"],["-3.9%","-3.9%"],["-3.8%","-3.8%"],["-3.7%","-3.7%"],["-3.6%","-3.6%"],["-3.5%","-3.5%"],["-3.4%","-3.4%"],["-3.3%","-3.3%"],["-3.2%","-3.2%"],["-3.1%","-3.1%"],["-3%","-3%"],["-2.9%","-2.9%"],["-2.8%","-2.8%"],["-2.7%","-2.7%"],["-2.6%","-2.6%"],["-2.5%","-2.5%"],["-2.4%","-2.4%"],["-2.3%","-2.3%"],["-2.2%","-2.2%"],["-2.1%","-2.1%"],["-2%","-2%"],["-1.9%","-1.9%"],["-1.8%","-1.8%"],["-1.7%","-1.7%"],["-1.6%","-1.6%"],["-1.5%","-1.5%"],["-1.4%","-1.4%"],["-1.3%","-1.3%"],["-1.2%","-1.2%"],["-1.1%","-1.1%"],["-1%","-1%"],["-0.9%","-0.9%"],["-0.8%","-0.8%"],["-0.7%","-0.7%"],["-0.6%","-0.6%"],["-0.5%","-0.5%"],["-0.4%","-0.4%"],["-0.3%","-0.3%"],["-0.2%","-0.2%"],["-0.1%","-0.1%"],["-0%","-0%"],["+0%","+0%"],["+0.1%","+0.1%"],["+0.2%","+0.2%"],["+0.3%","+0.3%"],["+0.4%","+0.4%"],["+0.5%","+0.5%"],["+0.6%","+0.6%"],["+0.7%","+0.7%"],["+0.8%","+0.8%"],["+0.9%","+0.9%"],["+1%","+1%"],["+1.1%","+1.1%"],["+1.2%","+1.2%"],["+1.3%","+1.3%"],["+1.4%","+1.4%"],["+1.5%","+1.5%"],["+1.6%","+1.6%"],["+1.7%","+1.7%"],["+1.8%","+1.8%"],["+1.9%","+1.9%"],["+2%","+2%"],["+2.1%","+2.1%"],["+2.2%","+2.2%"],["+2.3%","+2.3%"],["+2.4%","+2.4%"],["+2.5%","+2.5%"],["+2.6%","+2.6%"],["+2.7%","+2.7%"],["+2.8%","+2.8%"],["+2.9%","+2.9%"],["+3%","+3%"],["+3.1%","+3.1%"],["+3.2%","+3.2%"],["+3.3%","+3.3%"],["+3.4%","+3.4%"],["+3.5%","+3.5%"],["+3.6%","+3.6%"],["+3.7%","+3.7%"],["+3.8%","+3.8%"],["+3.9%","+3.9%"],["+4%","+4%"],["+4.1%","+4.1%"],["+4.2%","+4.2%"],["+4.3%","+4.3%"],["+4.4%","+4.4%"],["+4.5%","+4.5%"],["+4.6%","+4.6%"],["+4.7%","+4.7%"],["+4.8%","+4.8%"],["+4.9%","+4.9%"],["+5%","+5%"]],"type":"select"},{"group":"시가매도","key":"open_sell.leave_one_share","label":"1주 남기기","type":"bool"},{"group":"종가매수","key":"close_buy_enabled","label":"종가매수 사용","type":"bool"},{"group":"종가매수","key":"close_buy_time_mode","label":"종가매수 시간 방식","options":[["market_close","장마감 -N분"],["fixed","고정 시간"]],"type":"select"},{"group":"종가매수","key":"close_buy_minutes_before","label":"장 마감 전(분)","max":600,"min":0,"type":"int"},{"group":"종가매수","key":"close_buy_time","label":"종가매수 고정 시각(KST)","type":"time"},{"group":"종가매수","key":"close_buy_price_diff_pct","label":"종가매수 가격 차이(%)","type":"number"}],"grid":[{"group":"그리드","key":"symbol","label":"티커","type":"symbol"},{"group":"그리드","key":"market","label":"거래소","type":"text"},{"group":"그리드","key":"base","label":"기준가($)","min":0,"type":"number"},{"group":"그리드","key":"seed","label":"총 시드($)","min":0,"type":"number"},{"group":"그리드","key":"splits","label":"분할 수","min":1,"type":"int"},{"group":"그리드","key":"buy_pct","label":"매수 %","type":"number"},{"group":"그리드","key":"sell_pct","label":"매도 %","type":"number"},{"group":"그리드","key":"seed_ratio","label":"시드 등비율","type":"number"},{"group":"그리드","key":"interval","label":"감시 간격(분)","min":1,"type":"int"}],"ibs":[{"group":"IBS 매도","key":"sell_symbol","label":"매도 종목","type":"symbol"},{"allow_blank":true,"group":"IBS 매도","key":"sell_qty","label":"매도 수량","min":0,"type":"int"},{"group":"IBS 매도","key":"sell_order_type","label":"매도 주문유형","options":[["LOC","LOC"],["지정가","지정가"],["시장가","시장가"]],"type":"select"},{"allow_blank":true,"group":"IBS 매도","key":"sell_price","label":"매도 가격","type":"number"},{"group":"IBS 매수","key":"buy_symbol","label":"매수 종목","type":"symbol"},{"allow_blank":true,"group":"IBS 매수","key":"buy_amount","label":"매수 금액($)","min":0,"type":"number"},{"group":"IBS 매수","key":"buy_order_type","label":"매수 주문유형","options":[["LOC","LOC"],["지정가","지정가"],["시장가","시장가"]],"type":"select"},{"allow_blank":true,"group":"IBS 매수","key":"buy_price","label":"매수 가격","type":"number"},{"allow_blank":true,"group":"IBS 매수","key":"initial_seed","label":"초기 시드($)","min":0,"type":"number"},{"group":"IBS 매수","key":"split_count","label":"분할 수","max":4,"min":1,"type":"int"},{"group":"IBS 매수","key":"max_hold_days","label":"최대 보유일","min":1,"type":"int"},{"group":"IBS 매도","key":"sell_ibs_threshold","label":"매도 IBS 임계(%)","max":100,"min":0,"type":"number"},{"group":"IBS 매수","key":"buy_ibs_threshold","label":"매수 IBS 임계(%)","max":100,"min":0,"type":"number"},{"group":"IBS 실행시간","key":"schedule_time_mode","label":"실행시간 방식","options":[["market_close","장마감 -N분"],["fixed","고정 시간"]],"type":"select"},{"group":"IBS 실행시간","key":"schedule_minutes_before","label":"장 마감 전(분)","max":600,"min":0,"type":"int"},{"group":"IBS 실행시간","key":"schedule_time","label":"고정 실행시각(KST)","type":"time"},{"allow_blank":true,"group":"IBS 실행시간","key":"moc_symbol","label":"최대보유일 MOC 종목","type":"symbol"},{"allow_blank":true,"group":"IBS 실행시간","key":"moc_qty","label":"최대보유일 MOC 수량","min":0,"type":"int"},{"group":"IBS 실행시간","key":"moc_time","label":"최대보유일 MOC 시각(KST)","type":"time"}],"tail":[{"group":"TAIL 매도","key":"sell_symbol","label":"매도 종목","type":"symbol"},{"allow_blank":true,"group":"TAIL 매도","key":"sell_qty","label":"매도 수량","min":0,"type":"int"},{"group":"TAIL 매도","key":"sell_order_type","label":"매도 주문유형","options":[["LOC","LOC"],["지정가","지정가"],["시장가","시장가"]],"type":"select"},{"allow_blank":true,"group":"TAIL 매도","key":"sell_price","label":"매도 가격","type":"number"},{"group":"TAIL 매수","key":"buy_symbol","label":"매수 종목","type":"symbol"},{"allow_blank":true,"group":"TAIL 매수","key":"buy_amount","label":"매수 금액($)","min":0,"type":"number"},{"group":"TAIL 매수","key":"buy_order_type","label":"매수 주문유형","options":[["LOC","LOC"],["지정가","지정가"],["시장가","시장가"]],"type":"select"},{"allow_blank":true,"group":"TAIL 매수","key":"buy_price","label":"매수 가격","type":"number"},{"allow_blank":true,"group":"TAIL 매수","key":"initial_seed","label":"초기 시드($)","min":0,"type":"number"},{"group":"TAIL 매수","key":"split_count","label":"분할 수","max":4,"min":1,"type":"int"},{"group":"TAIL 매수","key":"max_hold_days","label":"최대 보유일","min":1,"type":"int"},{"group":"TAIL 매수","key":"tail_threshold","label":"TAIL 임계값","min":0,"type":"number"},{"group":"TAIL 실행시간","key":"schedule_time_mode","label":"실행시간 방식","options":[["market_close","장마감 -N분"],["fixed","고정 시간"]],"type":"select"},{"group":"TAIL 실행시간","key":"schedule_minutes_before","label":"장 마감 전(분)","max":600,"min":0,"type":"int"},{"group":"TAIL 실행시간","key":"schedule_time","label":"고정 실행시각(KST)","type":"time"},{"allow_blank":true,"group":"TAIL 실행시간","key":"moc_symbol","label":"최대보유일 MOC 종목","type":"symbol"},{"allow_blank":true,"group":"TAIL 실행시간","key":"moc_qty","label":"최대보유일 MOC 수량","min":0,"type":"int"},{"group":"TAIL 실행시간","key":"moc_time","label":"최대보유일 MOC 시각(KST)","type":"time"}],"vb":[{"group":"종목","key":"symbol","label":"종목 1","type":"symbol"},{"allow_blank":true,"group":"종목","key":"symbol2","label":"종목 2","type":"symbol"},{"group":"종목","key":"row_count","label":"종목 행 수","max":2,"min":1,"type":"int"},{"group":"매수 조건","key":"breakout_pct_a","label":"돌파% (종목 1)","type":"number"},{"group":"매수 조건","key":"breakout_pct_b","label":"돌파% (종목 2)","type":"number"},{"group":"매수 조건","key":"buy_weight_pct","label":"시드 비중% (종목 1)","max":100,"min":0,"type":"number"},{"group":"매수 조건","key":"buy_weight_pct_b","label":"시드 비중% (종목 2)","max":100,"min":0,"type":"number"},{"group":"매수 조건","key":"stop_loss_pct","label":"손절% (종목 1)","type":"number"},{"group":"매수 조건","key":"stop_loss_pct_b","label":"손절% (종목 2)","type":"number"},{"group":"매수 조건","key":"first_tick_market_buy","label":"첫 틱 시장가 매수","type":"bool"},{"group":"매수 조건","key":"stop_activation_policy","label":"손절 활성 정책","options":[["first_trigger_off","첫 발동 후 해제"],["after_buy_fill","매수 체결 후 적용"]],"type":"select"},{"group":"매수 조건","key":"extended_stop_polling_enabled","label":"시간외 손절 감시","type":"bool"},{"group":"즉시 감시","key":"immediate_buy_a","label":"즉시매수 (종목 1)","type":"bool"},{"group":"즉시 감시","key":"immediate_buy_b","label":"즉시매수 (종목 2)","type":"bool"},{"group":"즉시 감시","key":"immediate_stop_a","label":"즉시손절 (종목 1)","type":"bool"},{"group":"즉시 감시","key":"immediate_stop_b","label":"즉시손절 (종목 2)","type":"bool"},{"group":"종가매수","key":"close_buy_enabled","label":"종가매수 사용","type":"bool"},{"group":"종가매수","key":"close_buy_auto_register","label":"종가매수 자동 등록","type":"bool"},{"group":"종가매수","key":"close_buy_time","label":"종가매수 시각(KST)","type":"time"},{"group":"종가매수","key":"close_buy_ratio","label":"종가매수 비율(%)","max":100,"min":0,"type":"number"},{"group":"종가매수","key":"close_buy_price_diff_pct","label":"종가매수 가격 차이(%)","type":"number"},{"group":"종가매수","key":"close_buy_excluded_cash","label":"종가매수 제외 현금($)","min":0,"type":"number"},{"group":"시가매도","key":"open_sell_enabled","label":"시가매도 사용","type":"bool"},{"group":"시가매도","key":"open_sell_auto_register","label":"시가매도 자동 등록","type":"bool"},{"group":"시가매도","key":"twap.start_time","label":"시작 시각(KST)","type":"time"},{"group":"시가매도","key":"twap.end_time","label":"종료 시각(KST)","type":"time"},{"group":"시가매도","key":"twap.slices","label":"분할 횟수","max":1000,"min":2,"type":"int"},{"group":"시가매도","key":"twap.split_weight","label":"분할 매도 비중(%)","max":100,"min":0,"type":"number"},{"group":"시가매도","key":"twap.split_price","label":"분할 가격(bid 대비)","options":[["-5%","-5%"],["-4.9%","-4.9%"],["-4.8%","-4.8%"],["-4.7%","-4.7%"],["-4.6%","-4.6%"],["-4.5%","-4.5%"],["-4.4%","-4.4%"],["-4.3%","-4.3%"],["-4.2%","-4.2%"],["-4.1%","-4.1%"],["-4%","-4%"],["-3.9%","-3.9%"],["-3.8%","-3.8%"],["-3.7%","-3.7%"],["-3.6%","-3.6%"],["-3.5%","-3.5%"],["-3.4%","-3.4%"],["-3.3%","-3.3%"],["-3.2%","-3.2%"],["-3.1%","-3.1%"],["-3%","-3%"],["-2.9%","-2.9%"],["-2.8%","-2.8%"],["-2.7%","-2.7%"],["-2.6%","-2.6%"],["-2.5%","-2.5%"],["-2.4%","-2.4%"],["-2.3%","-2.3%"],["-2.2%","-2.2%"],["-2.1%","-2.1%"],["-2%","-2%"],["-1.9%","-1.9%"],["-1.8%","-1.8%"],["-1.7%","-1.7%"],["-1.6%","-1.6%"],["-1.5%","-1.5%"],["-1.4%","-1.4%"],["-1.3%","-1.3%"],["-1.2%","-1.2%"],["-1.1%","-1.1%"],["-1%","-1%"],["-0.9%","-0.9%"],["-0.8%","-0.8%"],["-0.7%","-0.7%"],["-0.6%","-0.6%"],["-0.5%","-0.5%"],["-0.4%","-0.4%"],["-0.3%","-0.3%"],["-0.2%","-0.2%"],["-0.1%","-0.1%"],["-0%","-0%"],["+0%","+0%"],["+0.1%","+0.1%"],["+0.2%","+0.2%"],["+0.3%","+0.3%"],["+0.4%","+0.4%"],["+0.5%","+0.5%"],["+0.6%","+0.6%"],["+0.7%","+0.7%"],["+0.8%","+0.8%"],["+0.9%","+0.9%"],["+1%","+1%"],["+1.1%","+1.1%"],["+1.2%","+1.2%"],["+1.3%","+1.3%"],["+1.4%","+1.4%"],["+1.5%","+1.5%"],["+1.6%","+1.6%"],["+1.7%","+1.7%"],["+1.8%","+1.8%"],["+1.9%","+1.9%"],["+2%","+2%"],["+2.1%","+2.1%"],["+2.2%","+2.2%"],["+2.3%","+2.3%"],["+2.4%","+2.4%"],["+2.5%","+2.5%"],["+2.6%","+2.6%"],["+2.7%","+2.7%"],["+2.8%","+2.8%"],["+2.9%","+2.9%"],["+3%","+3%"],["+3.1%","+3.1%"],["+3.2%","+3.2%"],["+3.3%","+3.3%"],["+3.4%","+3.4%"],["+3.5%","+3.5%"],["+3.6%","+3.6%"],["+3.7%","+3.7%"],["+3.8%","+3.8%"],["+3.9%","+3.9%"],["+4%","+4%"],["+4.1%","+4.1%"],["+4.2%","+4.2%"],["+4.3%","+4.3%"],["+4.4%","+4.4%"],["+4.5%","+4.5%"],["+4.6%","+4.6%"],["+4.7%","+4.7%"],["+4.8%","+4.8%"],["+4.9%","+4.9%"],["+5%","+5%"]],"type":"select"},{"group":"시가매도","key":"twap.final_weight","label":"최종 주문 비중(%)","max":100,"min":0,"type":"number"},{"group":"시가매도","key":"twap.final_order_type","label":"최종 주문 형태","options":[["지정가","지정가"],["MOO","MOO"]],"type":"select"},{"group":"시가매도","key":"twap.final_price","label":"최종 가격(bid 대비)","options":[["-5%","-5%"],["-4.9%","-4.9%"],["-4.8%","-4.8%"],["-4.7%","-4.7%"],["-4.6%","-4.6%"],["-4.5%","-4.5%"],["-4.4%","-4.4%"],["-4.3%","-4.3%"],["-4.2%","-4.2%"],["-4.1%","-4.1%"],["-4%","-4%"],["-3.9%","-3.9%"],["-3.8%","-3.8%"],["-3.7%","-3.7%"],["-3.6%","-3.6%"],["-3.5%","-3.5%"],["-3.4%","-3.4%"],["-3.3%","-3.3%"],["-3.2%","-3.2%"],["-3.1%","-3.1%"],["-3%","-3%"],["-2.9%","-2.9%"],["-2.8%","-2.8%"],["-2.7%","-2.7%"],["-2.6%","-2.6%"],["-2.5%","-2.5%"],["-2.4%","-2.4%"],["-2.3%","-2.3%"],["-2.2%","-2.2%"],["-2.1%","-2.1%"],["-2%","-2%"],["-1.9%","-1.9%"],["-1.8%","-1.8%"],["-1.7%","-1.7%"],["-1.6%","-1.6%"],["-1.5%","-1.5%"],["-1.4%","-1.4%"],["-1.3%","-1.3%"],["-1.2%","-1.2%"],["-1.1%","-1.1%"],["-1%","-1%"],["-0.9%","-0.9%"],["-0.8%","-0.8%"],["-0.7%","-0.7%"],["-0.6%","-0.6%"],["-0.5%","-0.5%"],["-0.4%","-0.4%"],["-0.3%","-0.3%"],["-0.2%","-0.2%"],["-0.1%","-0.1%"],["-0%","-0%"],["+0%","+0%"],["+0.1%","+0.1%"],["+0.2%","+0.2%"],["+0.3%","+0.3%"],["+0.4%","+0.4%"],["+0.5%","+0.5%"],["+0.6%","+0.6%"],["+0.7%","+0.7%"],["+0.8%","+0.8%"],["+0.9%","+0.9%"],["+1%","+1%"],["+1.1%","+1.1%"],["+1.2%","+1.2%"],["+1.3%","+1.3%"],["+1.4%","+1.4%"],["+1.5%","+1.5%"],["+1.6%","+1.6%"],["+1.7%","+1.7%"],["+1.8%","+1.8%"],["+1.9%","+1.9%"],["+2%","+2%"],["+2.1%","+2.1%"],["+2.2%","+2.2%"],["+2.3%","+2.3%"],["+2.4%","+2.4%"],["+2.5%","+2.5%"],["+2.6%","+2.6%"],["+2.7%","+2.7%"],["+2.8%","+2.8%"],["+2.9%","+2.9%"],["+3%","+3%"],["+3.1%","+3.1%"],["+3.2%","+3.2%"],["+3.3%","+3.3%"],["+3.4%","+3.4%"],["+3.5%","+3.5%"],["+3.6%","+3.6%"],["+3.7%","+3.7%"],["+3.8%","+3.8%"],["+3.9%","+3.9%"],["+4%","+4%"],["+4.1%","+4.1%"],["+4.2%","+4.2%"],["+4.3%","+4.3%"],["+4.4%","+4.4%"],["+4.5%","+4.5%"],["+4.6%","+4.6%"],["+4.7%","+4.7%"],["+4.8%","+4.8%"],["+4.9%","+4.9%"],["+5%","+5%"]],"type":"select"},{"group":"시가매도","key":"twap.leave_one_share","label":"1주 남기기","type":"bool"}]}</script>
 <script>
-(function(){"use strict";const MISSING="PC에서 받은 주문표 정보가 없습니다 · 봇에서 '주문표 열기'로 다시 여세요",$=id=>document.getElementById(id);let snapshot,currentProfile,rows=[],baseline="",lastDeleted=null,editIdx=-1;const webApp=globalThis.Telegram&&Telegram.WebApp;
-function applyTheme(){document.documentElement.dataset.theme=webApp?(webApp.colorScheme==="dark"?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}function showError(t,m){t.textContent=m;t.classList.remove("hidden");if(t===$("formError")){t.scrollIntoView({block:"center"});if(webApp&&webApp.HapticFeedback)webApp.HapticFeedback.notificationOccurred("error")}}function hide(t){t.classList.add("hidden")}function setEditing(e){$("editor").querySelectorAll("input,select,button").forEach(x=>x.disabled=!e)}function validateRow(r){if(!r.symbol.trim())throw Error("종목을 입력하세요");let p=Number(r.price);if(r.price===""||!Number.isFinite(p)||p<0)throw Error("가격은 0 이상의 숫자여야 합니다");let q=Number(r.base_quantity);if(!Number.isFinite(q)||q<=0)throw Error("기준수량은 0보다 커야 합니다")}function seeds(){return{base:$("baseAmount").value.trim(),mine:$("mySeed").value.trim()}}function key(){let v=seeds();return JSON.stringify({b:v.base,m:v.mine,rows})}function dirty(){let d=baseline!==""&&key()!==baseline;$("dirty").textContent=d?"저장 안 됨":"변경 없음";$("dirty").classList.toggle("changed",d);return d}function fmt(id,out){let r=$(id).value.trim(),n=Number(r);$(out).textContent=r!==""&&Number.isFinite(n)?new Intl.NumberFormat("ko-KR").format(n):""}function clearUndo(){lastDeleted=null;hide($("undo"))}
+(function(){"use strict";
+const MISSING="PC에서 받은 주문표 정보가 없습니다 · 봇에서 '주문표 열기'로 다시 여세요",$=id=>document.getElementById(id);
+const VIEWS=["order","acct","sched","link","guide"];
+const MODE_LABELS={sheet:"시트주문",vb:"예약주문",ibs:"IBS",breakout:"돌파주문",manual:"수동주문",tail:"TAIL",grid:"그리드",gold:"골드"};
+const MODE_ORDER=["sheet","vb","ibs","breakout","manual","tail","grid","gold"];
+const MODE_NOTES={sheet:"주문표를 한 건씩 넣고 PC에 저장합니다. 시드 계산기로 수량을 맞춥니다.",
+vb:"감시 종목별 돌파 매수·손절을 걸고, 종가매수와 시가매도(TWAP)를 예약합니다. 저장하면 PC가 같은 저장 경로로 스케줄 자동 행을 다시 만듭니다.",
+ibs:"IBS 임계값으로 종가 LOC 매도·매수를 냅니다. 실행은 장 마감 전 PC 스케줄입니다.",
+breakout:"현재가가 기준 가격 위/아래일 때 정해 둔 방식으로 주문합니다.",
+manual:"한 번 낼 주문을 한 건씩 넣습니다. 수동주문은 PC에서 입력하고 확인 후 발주합니다. 휴대폰에서는 발주하지 않습니다.",
+tail:"아래꼬리 임계로 종가 매수 신호를 냅니다.",
+grid:"가격 간격마다 티어를 나눠 사고, 목표 수익에서 팝니다. 실현손익이 있거나 감시 중이면 PC에서 바꾸세요.",
+gold:"관리자 전용 전략입니다. 관리자로 인증된 PC에서만 설정할 수 있습니다."};
+const TRE=/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/;
+let schema={};try{schema=JSON.parse($("schema").textContent||"{}")}catch(e){schema={}}
+let snapshot,currentProfile,rows=[],baseline="",lastDeleted=null,editIdx=-1,selMode="",pEdit={},sEdit={},sAdd=[],tab="order",lastEditTab="order";
+const webApp=globalThis.Telegram&&Telegram.WebApp;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function applyTheme(){document.documentElement.dataset.theme=webApp?(webApp.colorScheme==="dark"?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+function showError(t,m){t.textContent=m;t.classList.remove("hidden");if(t===$("formError")||t===$("saveError")){t.scrollIntoView({block:"center"});if(webApp&&webApp.HapticFeedback)webApp.HapticFeedback.notificationOccurred("error")}}
+function hide(t){t.classList.add("hidden")}
+function setEditing(e){$("editor").querySelectorAll("input,select,button").forEach(x=>x.disabled=!e)}
+function isLiveProfile(){return currentProfile.execution_mode==="live"||currentProfile.execution_mode==="real"}
+function validateRow(r){if(!r.symbol.trim())throw Error("종목을 입력하세요");let p=Number(r.price);if(r.price===""||!Number.isFinite(p)||p<0)throw Error("가격은 0 이상의 숫자여야 합니다");let q=Number(r.base_quantity);if(!Number.isFinite(q)||q<=0)throw Error("기준수량은 0보다 커야 합니다")}
+function seeds(){return{base:$("baseAmount").value.trim(),mine:$("mySeed").value.trim()}}
+function key(){let v=seeds();return JSON.stringify({b:v.base,m:v.mine,rows})}
+function fmt(id,out){let r=$(id).value.trim(),n=Number(r);$(out).textContent=r!==""&&Number.isFinite(n)?new Intl.NumberFormat("ko-KR").format(n):""}
+function clearUndo(){lastDeleted=null;hide($("undo"))}
+/* ---- 변경 상태: 시트 주문표 / 전략 / 스케줄을 따로 센다 ---- */
+function tableDirty(){return baseline!==""&&key()!==baseline}
+function modeValues(m){return (currentProfile&&currentProfile.strategy||{})[m]}
+function strategyDirty(){return !!currentProfile&&((selMode!==(currentProfile.mode||""))||Object.keys(pEdit).some(m=>Object.keys(pEdit[m]).length>0))}
+function scheduleDirty(){return Object.keys(sEdit).length>0||sAdd.length>0}
+function dirty(){let d=tableDirty()||strategyDirty()||scheduleDirty();$("dirty").textContent=d?"저장 안 됨":"변경 없음";$("dirty").classList.toggle("changed",d);refreshMain();return d}
+function profileBoundDirty(){return tableDirty()||strategyDirty()}
+/* ---- 시트주문 편집(기존 로직) ---- */
 function setSide(s){$("side").value=s;document.querySelectorAll("[data-side]").forEach(x=>{let a=x.dataset.side===s;x.className=a?"on "+(s==="매수"?"buy":"sell"):"";x.setAttribute("aria-pressed",String(a))})}
 function calcPreview(){let v=seeds(),el=$("fcalc"),raw=$("baseQuantity").value.trim(),out=null;if(raw!==""&&Number(raw)>0){try{let q=MiniCore.calculateQuantity(raw,v.base,v.mine);if(Number.isFinite(q))out=q}catch(e){}}el.className="calc"+(out===0?" zero":"");el.replaceChildren("→ ");let b=document.createElement("b");b.textContent=out==null?"—":new Intl.NumberFormat("ko-KR").format(out);el.append(b,"주"+(out===0?" · 발주 안 함":""))}
 function drawForm(){$("formTitle").textContent=editIdx<0?"주문 입력":"주문 수정 · "+(editIdx+1)+"번";$("add").textContent=editIdx<0?"주문표에 추가":"수정 저장";$("cancel").hidden=editIdx<0}
 function cancelEdit(){editIdx=-1;$("symbol").value=$("price").value=$("baseQuantity").value="";setSide("매수");drawForm();calcPreview()}
 function startEdit(i){let r=rows[i];hide($("formError"));editIdx=i;$("symbol").value=r.symbol;setSide(r.side==="매도"?"매도":"매수");$("orderType").value=r.order_type;$("price").value=r.price;$("baseQuantity").value=r.base_quantity;drawForm();calcPreview();renderRows();$("form").scrollIntoView({block:"center"})}
 function renderRows(){let v=seeds();$("rows").replaceChildren();hide($("seedError"));fmt("baseAmount","baseAmountFmt");fmt("mySeed","mySeedFmt");let b=Number(v.base),m=Number(v.mine);$("seedRatio").textContent=v.base===""&&v.mine===""?"×1":(v.base!==""&&v.mine!==""&&Number.isFinite(b)&&Number.isFinite(m)&&b!==0?"×"+String(Math.round(m/b*10000)/10000):"× —");let zeros=0;rows.forEach((r,i)=>{let q;try{q=MiniCore.calculateQuantity(r.base_quantity,v.base,v.mine)}catch(e){q="-";showError($("seedError"),e.message)}if(q===0)zeros++;let c=document.createElement("div");c.className="item"+(i===editIdx?" on":"");let title=document.createElement("div");title.className="a";let s=document.createElement("span");s.textContent=r.symbol+" ";let side=document.createElement("span");side.textContent=r.side;side.className=r.side==="매수"?"b":"s";title.append(s,side);let quantity=document.createElement("div");quantity.className="q"+(q===0?" zero":"");if(q===0)quantity.textContent="0주 · 발주 안 함";else{let qb=document.createElement("b");qb.textContent=String(q);quantity.append(qb,q==="-"?"":"주")}let pn=Number(r.price),pt=["시장가","MOO","MOC"].includes(r.order_type)&&pn===0?"":" · $"+pn.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:4});let comp=document.createElement("div");comp.className="d";comp.textContent=r.order_type+pt+" · 기준 "+r.base_quantity+"주";let act=document.createElement("div");act.className="act";let ed=document.createElement("button");ed.type="button";ed.textContent="수정";ed.setAttribute("aria-label",r.symbol+" "+r.side+" 행 수정");ed.onclick=()=>startEdit(i);let del=document.createElement("button");del.type="button";del.className="remove";del.textContent="삭제";del.setAttribute("aria-label",r.symbol+" "+r.side+" 행 삭제");del.onclick=()=>{if(editIdx>=0)cancelEdit();lastDeleted={row:rows[i],index:i};rows.splice(i,1);renderRows();$("undo").querySelector("span").textContent=lastDeleted.row.symbol+" "+lastDeleted.row.side+" 행을 삭제했습니다";$("undo").classList.remove("hidden");dirty()};act.append(ed,del);c.append(title,quantity,comp,act);$("rows").append(c)});$("ordersHeading").textContent="주문표 "+rows.length+"건 · 0주 "+zeros+"건";calcPreview();dirty()}
-function loadProfile(name){currentProfile=snapshot.profiles.find(p=>p.name===name);if(!currentProfile)throw Error("계정 정보를 찾을 수 없습니다");let live=currentProfile.execution_mode==="live"||currentProfile.execution_mode==="real";$("mode").textContent=live?"실제 주문":"가상 주문";$("mode").className="chip "+(live?"live":"virt");$("mode").setAttribute("aria-label","주문 실행 방식: "+$("mode").textContent);let t=currentProfile.manual_table||{},date=t.trade_date||snapshot.trade_date||"";$("tradeDate").textContent=date;let stale=!!(t.trade_date&&snapshot.trade_date&&t.trade_date!==snapshot.trade_date);$("stale").textContent=stale?"지난 거래일("+t.trade_date+") 주문표입니다 · 이대로는 발주되지 않습니다. 확인 후 저장하면 오늘("+snapshot.trade_date+") 주문표로 바뀝니다.":"";$("stale").classList.toggle("hidden",!stale);$("baseAmount").value=t.base_amount==null?"":String(t.base_amount);$("mySeed").value=t.my_seed==null?"":String(t.my_seed);rows=(t.rows||[]).map(r=>({symbol:String(r.symbol||"").toUpperCase(),side:String(r.side||""),order_type:String(r.order_type||""),price:String(r.price==null?"":r.price),base_quantity:String(r.base_quantity==null?"":r.base_quantity)}));$("omitted").classList.toggle("hidden",!currentProfile.rows_omitted);setEditing(!currentProfile.rows_omitted);clearUndo();cancelEdit();baseline=key();renderRows();updateMainButton()}function ask(m,cb){if(webApp&&typeof webApp.showConfirm==="function")webApp.showConfirm(m,ok=>{if(ok)cb()});else if(confirm(m))cb()}function updateMainButton(){if(webApp&&webApp.MainButton)(currentProfile&&!currentProfile.rows_omitted?webApp.MainButton.enable():webApp.MainButton.disable())}
-function renderSchedule(){let a=snapshot.schedule||[];$("scheduleSummary").textContent="스케줄 · "+a.length+"건";$("schedule").replaceChildren();if(!a.length){let p=document.createElement("p");p.className="note";p.textContent=snapshot.truncated?"스케줄은 용량 때문에 생략되었습니다":"표시할 스케줄이 없습니다";$("schedule").append(p);return}a.forEach(x=>{let d=document.createElement("div");d.className="job";let t=document.createElement("div");t.className="tt";t.textContent=String(x.time||"");let mid=document.createElement("div"),n=document.createElement("div");n.className="t";n.textContent=String(x.task||x.name||"");let s=document.createElement("div");s.className="s";s.textContent=String(x.profile||"");mid.append(n,s);let st=String(x.status||"-"),bd=document.createElement("span");bd.className="badge"+(/오류|실패|차단|error|fail/i.test(st)?" bad":/완료|성공|ok|done/i.test(st)?" ok":"");bd.textContent=st;d.append(t,mid,bd);$("schedule").append(d)})}function addRow(){hide($("formError"));let r={symbol:$("symbol").value.trim().toUpperCase(),side:$("side").value,order_type:$("orderType").value,price:$("price").value.trim(),base_quantity:$("baseQuantity").value.trim()};try{validateRow(r);clearUndo();if(editIdx>=0){rows[editIdx]=r;cancelEdit()}else{rows.push(r);$("symbol").value=$("price").value=$("baseQuantity").value=""}renderRows();$("symbol").focus();if(webApp&&webApp.HapticFeedback)webApp.HapticFeedback.impactOccurred("light")}catch(e){showError($("formError"),e.message)}}
-function save(){hide($("formError"));try{rows.forEach(validateRow);let v=seeds();MiniCore.calculateQuantity(1,v.base,v.mine);let json=JSON.stringify(MiniCore.buildPayload(snapshot,currentProfile.name,v.base,v.mine,rows));if(new TextEncoder().encode(json).length>4096)throw Error("주문표가 너무 큽니다(4096바이트 초과) · 행을 줄이세요");let z=rows.filter(r=>MiniCore.calculateQuantity(r.base_quantity,v.base,v.mine)===0).length,live=currentProfile.execution_mode==="live"||currentProfile.execution_mode==="real",msg=rows.length?currentProfile.name+" ("+(live?"실제 주문":"가상 주문")+")에 "+rows.length+"행을 저장합니다 (0주 "+z+"행). 저장하면 창이 닫히고 봇이 결과를 알려 줍니다.":"주문표를 비웁니다. 저장하면 창이 닫히고 봇이 결과를 알려 줍니다.",send=()=>{clearUndo();if(webApp.MainButton.showProgress)webApp.MainButton.showProgress();webApp.sendData(json)};if(webApp&&typeof webApp.showConfirm==="function")webApp.showConfirm(msg,ok=>{if(ok)send()});else send()}catch(e){showError($("formError"),e.message)}}
-function launchDiag(){const h=String(window.__MERITZ_LAUNCH_HASH__||location.hash||"");const keys=h.replace(/^#/,"").split(/[&#?]/).filter(Boolean).map(p=>{const k=p.split("=")[0];return k==="s"?"s("+(p.length-2)+"자)":k});return "해시 "+h.length+"자 ["+(keys.join(", ")||"없음")+"] · 쿼리 "+String(location.search||"").length+"자 · 화면 v20261212d"}
-function showTab(v){document.querySelectorAll(".tabs [data-v]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));["order","sched","guide"].forEach(k=>{$("v-"+k).hidden=k!==v})}
-async function start(){try{applyTheme();let enc=MiniCore.snapshotParam(window.__MERITZ_LAUNCH_HASH__||location.hash)||MiniCore.snapshotParam(location.search);if(!enc)throw Error(MISSING);snapshot=await MiniCore.decodeSnapshot(enc);if(!snapshot||!Array.isArray(snapshot.profiles)||!snapshot.profiles.length)throw Error(MISSING);let d=new Date(snapshot.generated_at);$("generatedAt").textContent=Number.isNaN(d.valueOf())?String(snapshot.generated_at||""):String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");$("truncated").classList.toggle("hidden",!snapshot.truncated);snapshot.profiles.forEach(p=>{let o=document.createElement("option");o.value=p.name;o.textContent=p.alias?p.name+" · "+p.alias:p.name;$("profile").append(o)});let selected=snapshot.profiles[0].name;$("profile").onchange=function(){let next=this.value;this.value=selected;if(dirty())ask("저장하지 않은 변경이 사라집니다. 계정을 바꿀까요?",()=>{selected=next;this.value=next;loadProfile(next)});else{selected=next;loadProfile(next)}};["baseAmount","mySeed"].forEach(id=>$(id).oninput=renderRows);$("baseQuantity").oninput=calcPreview;$("symbol").oninput=function(){this.value=this.value.toUpperCase()};$("add").onclick=addRow;$("cancel").onclick=cancelEdit;$("undo").querySelector("button").onclick=()=>{if(lastDeleted){if(editIdx>=0)cancelEdit();rows.splice(lastDeleted.index,0,lastDeleted.row);clearUndo();renderRows()}};document.querySelectorAll("[data-side]").forEach(b=>b.onclick=function(){setSide(this.dataset.side);calcPreview()});document.querySelectorAll(".tabs [data-v]").forEach(b=>b.onclick=function(){showTab(this.dataset.v)});renderSchedule();loadProfile(selected);$("app").classList.remove("hidden");let can=webApp&&typeof webApp.sendData==="function"&&webApp.initData;if(!can){showError($("sendUnavailable"),"텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다");if(webApp&&webApp.MainButton)webApp.MainButton.disable()}else{webApp.MainButton.setText("PC에 저장");webApp.MainButton.onClick(save);webApp.MainButton.show();updateMainButton()}}catch(e){showError($("fatal"),MISSING+"\n텔레그램 봇 대화창에서 '메뉴'를 보내면 새 버튼을 받습니다."+(e.message&&e.message!==MISSING?"\n"+e.message:"")+"\n진단: "+launchDiag())}}if(webApp){webApp.ready();webApp.expand();if(typeof webApp.onEvent==="function")webApp.onEvent("themeChanged",applyTheme)}start()})();
+function addRow(){hide($("formError"));let r={symbol:$("symbol").value.trim().toUpperCase(),side:$("side").value,order_type:$("orderType").value,price:$("price").value.trim(),base_quantity:$("baseQuantity").value.trim()};try{validateRow(r);clearUndo();if(editIdx>=0){rows[editIdx]=r;cancelEdit()}else{rows.push(r);$("symbol").value=$("price").value=$("baseQuantity").value=""}renderRows();$("symbol").focus();if(webApp&&webApp.HapticFeedback)webApp.HapticFeedback.impactOccurred("light")}catch(e){showError($("formError"),e.message)}}
+/* ---- 전략 탭 ---- */
+function modeUsable(m){let modes=currentProfile.modes||[];if(modes.indexOf(m)<0)return false;if(m==="gold"&&!snapshot.admin)return false;return true}
+function drawStrat(){
+ $("strat").replaceChildren();
+ MODE_ORDER.forEach(m=>{let b=document.createElement("button");b.type="button";b.setAttribute("role","radio");b.dataset.k=m;b.setAttribute("aria-checked",String(m===selMode));let ok=modeUsable(m);b.disabled=!ok&&m!==selMode;b.textContent=MODE_LABELS[m]+(m==="gold"&&!snapshot.admin?" · 관리자":"");if(!ok)b.title=m==="gold"?"관리자 전용":"이 PC에서 선택할 수 없는 전략";$("strat").append(b)});
+ let note=selMode?(MODE_NOTES[selMode]||""):"PC에서 전략이 정해지지 않았습니다 · 위에서 전략을 고르세요";
+ if((currentProfile.modes||[]).indexOf("gold")>=0&&!snapshot.admin)note+=(note?"\n":"")+"골드는 관리자 전용 전략입니다 · 관리자로 인증된 PC에서만 설정할 수 있습니다.";
+ $("stratNote").textContent=note;$("stratNote").style.whiteSpace="pre-wrap";
+ $("v-sheet").hidden=selMode!=="sheet";
+ $("omitted").classList.toggle("hidden",!(selMode==="sheet"&&currentProfile.rows_omitted));
+ drawParams();
+}
+function curVal(m,k){let e=pEdit[m];if(e&&Object.prototype.hasOwnProperty.call(e,k))return e[k];let v=modeValues(m);return v?v[k]:undefined}
+function fieldMap(m){let o={};(schema[m]||[]).forEach(f=>{o[f.key]=f});return o}
+function sameVal(f,a,b){if(f.type==="bool")return a===b;let x=String(a==null?"":a).trim(),y=String(b==null?"":b).trim();if(f.type==="time"){const n=t=>t.length===5?t+":00":t;return n(x)===n(y)}if((f.type==="number"||f.type==="int")&&x!==""&&y!==""&&Number.isFinite(Number(x))&&Number.isFinite(Number(y)))return Number(x)===Number(y);return x===y}
+function setParam(m,k,val){let f=fieldMap(m)[k];if(!f)return;let orig=(modeValues(m)||{})[k];pEdit[m]=pEdit[m]||{};if(sameVal(f,val,orig))delete pEdit[m][k];else pEdit[m][k]=val;if(!Object.keys(pEdit[m]).length)delete pEdit[m]}
+function fieldHtml(m,f){
+ let vals=modeValues(m)||{},has=Object.prototype.hasOwnProperty.call(vals,f.key),v=curVal(m,f.key),id="p_"+f.key.replace(/\./g,"_"),dis=has?"":' disabled title="PC에 값이 없어 바꿀 수 없습니다"';
+ if(f.type==="bool")return '<div class="req"><label class="ck" for="'+id+'"><input type="checkbox" id="'+id+'" data-k="'+esc(f.key)+'" '+(v===true?"checked":"")+dis+'> '+esc(f.label)+'</label>'+(has?"":'<div class="note">PC에 등록된 스케줄 행이 없어 바꿀 수 없습니다</div>')+'</div>';
+ let ctl;
+ if(f.type==="select"){let opts=(f.options||[]).map(p=>[p[0],p[1]]);if(has&&!opts.some(p=>p[0]===String(v)))opts.unshift([String(v),String(v)]);ctl='<select id="'+id+'" data-k="'+esc(f.key)+'"'+dis+'>'+opts.map(p=>'<option value="'+esc(p[0])+'" '+(String(v)===p[0]?"selected":"")+'>'+esc(p[1])+'</option>').join("")+'</select>'}
+ else if(f.type==="time"){let s=String(v==null?"":v),sec=/:\d\d:(?!00$)\d\d$/.test(s);ctl='<input type="time" id="'+id+'" data-k="'+esc(f.key)+'" value="'+esc(s)+'" '+(sec||s.length>5?'step="1"':"")+dis+'>'}
+ else ctl='<input id="'+id+'" data-k="'+esc(f.key)+'" value="'+esc(v==null?"":v)+'" '+(f.type==="number"?'inputmode="decimal"':f.type==="int"?'inputmode="numeric"':f.type==="symbol"?'autocapitalize="characters"':"")+(f.allow_blank?' placeholder="비워 둠"':"")+dis+'>';
+ return '<div class="req"><label for="'+id+'">'+esc(f.label)+'</label>'+ctl+'</div>'}
+const VB_ROWS=[{sym:"symbol",brk:"breakout_pct_a",wt:"buy_weight_pct",st:"stop_loss_pct",ib:"immediate_buy_a",is:"immediate_stop_a"},{sym:"symbol2",brk:"breakout_pct_b",wt:"buy_weight_pct_b",st:"stop_loss_pct_b",ib:"immediate_buy_b",is:"immediate_stop_b"}];
+function drawParams(){
+ let box=$("params"),m=selMode;box.replaceChildren();
+ if(!m||m==="sheet"||m==="manual")return;
+ if(m==="gold"&&!snapshot.admin){box.innerHTML='<div class="msg warn">관리자 전용 전략입니다 · 관리자로 인증된 PC에서만 설정할 수 있습니다</div>';return}
+ let vals=modeValues(m);
+ if(!vals){box.innerHTML='<div class="msg err">PC가 이 전략의 값을 보내지 않았습니다 · PC에서 설정하세요</div>';return}
+ if(typeof vals.error==="string"){box.innerHTML='<div class="msg err">전략 값을 읽지 못했습니다 · '+esc(vals.error)+'</div>';return}
+ let fields=schema[m]||[];
+ if(!fields.length){box.innerHTML='<div class="msg err">이 전략의 필드 정의가 없습니다</div>';return}
+ let fm=fieldMap(m),html='<p class="legend"><span class="lo">연분홍 칸</span> 한 번 설정 · <span class="ld">흰 칸</span> 매일 입력 · <span class="la">회색 칸</span> PC가 자동으로 채움</p>',used={};
+ let groups=[];fields.forEach(f=>{let g=groups.find(x=>x.name===f.group);if(!g){g={name:f.group,items:[]};groups.push(g)}g.items.push(f)});
+ if(m==="vb"){
+  let rc=Number(curVal("vb","row_count")),n=rc>=2?2:1;
+  let h='<div class="pform"><h3>종목</h3>';
+  if(fm.row_count){h+=fieldHtml(m,fm.row_count);used.row_count=1;h+='<div></div>'}
+  VB_ROWS.slice(0,n).forEach(r=>{h+='<div class="symrow">';["sym","brk","wt","st","ib","is"].forEach(k=>{let f=fm[r[k]];if(f){h+=fieldHtml(m,f);used[r[k]]=1}});h+='</div>'});
+  VB_ROWS.slice(n).forEach(r=>{["sym","brk","wt","st","ib","is"].forEach(k=>{used[r[k]]=1})});
+  h+='<p class="note wide">즉시매수·즉시손절을 끄면 주문만 막고 WS 감시는 계속합니다. 종목 행 수를 2로 두면 종목 2 입력 칸이 나타납니다.</p>';
+  let rest=fields.filter(f=>!used[f.key]&&f.group==="매수 조건");rest.forEach(f=>{used[f.key]=1});
+  if(rest.length){h+='<h3>돌파·손절 설정</h3>'+rest.map(f=>fieldHtml(m,f)).join("")}
+  h+='</div>';html+=h;
+  groups.forEach(g=>{let its=g.items.filter(f=>!used[f.key]);if(!its.length)return;html+='<div class="pform"><h3>'+esc(g.name)+'</h3>'+its.map(f=>fieldHtml(m,f)).join("")+'</div>'});
+ }else{
+  html+='<div class="pform">'+groups.map(g=>'<h3>'+esc(g.name)+'</h3>'+g.items.map(f=>fieldHtml(m,f)).join("")).join("")+'</div>'}
+ box.innerHTML=html}
+function onParamEvent(e){let t=e.target,k=t.dataset&&t.dataset.k;if(!k||t.disabled)return;let m=selMode,f=fieldMap(m)[k];if(!f)return;
+ if(f.type==="symbol"&&e.type==="input"){let p=t.selectionStart;t.value=t.value.toUpperCase();try{t.setSelectionRange(p,p)}catch(x){}}
+ let val=f.type==="bool"?t.checked:t.value;setParam(m,k,val);hide($("saveError"));
+ if(k==="row_count"&&e.type==="change"){drawParams()}
+ dirty()}
+function checkField(f,raw){
+ if(f.type==="bool"){if(typeof raw!=="boolean")throw Error(f.label+"은 켜기/끄기 값이어야 합니다");return raw}
+ if(f.type==="select"){let s=String(raw==null?"":raw);if(!(f.options||[]).some(p=>p[0]===s))throw Error(f.label+"에 허용되지 않는 값입니다");return s}
+ let text=String(raw==null?"":raw).trim();
+ if(f.type==="time"){if(!TRE.test(text))throw Error(f.label+"은 HH:MM 또는 HH:MM:SS 형식이어야 합니다");return text}
+ if(f.type==="symbol"){if(!text){if(f.allow_blank)return "";throw Error(f.label+"을 입력하세요")}let s=text.toUpperCase();if(!/^[A-Z][A-Z0-9.\-]{0,9}$/.test(s))throw Error(f.label+" 형식이 올바르지 않습니다: "+text);return s}
+ if(f.type==="number"||f.type==="int"){if(text===""){if(f.allow_blank)return "";throw Error(f.label+"을 입력하세요")}let c=text.replace(/,/g,""),n=Number(c);if(!Number.isFinite(n))throw Error(f.label+"은 숫자여야 합니다");if(f.type==="int"&&!Number.isInteger(n))throw Error(f.label+"은 정수여야 합니다");if(f.min!=null&&n<f.min)throw Error(f.label+"은 "+f.min+" 이상이어야 합니다");if(f.max!=null&&n>f.max)throw Error(f.label+"은 "+f.max+" 이하여야 합니다");return c}
+ if(!text&&!f.allow_blank)throw Error(f.label+"을 입력하세요");return text}
+/* ---- 저장 계획: 현재 탭 기준으로 한 종류만 만든다 ---- */
+function strategyPlan(){
+ let m=selMode;if(!m)return null;
+ let modeChanged=m!==(currentProfile.mode||""),name=currentProfile.name;
+ if(m==="gold"&&!snapshot.admin)return null;
+ if(m==="sheet"&&tableDirty()){
+  if(currentProfile.rows_omitted)throw Error("행이 많아 휴대폰에서 편집할 수 없습니다 · PC에서 편집하세요");
+  rows.forEach(validateRow);let v=seeds();MiniCore.calculateQuantity(1,v.base,v.mine);
+  let z=rows.filter(r=>MiniCore.calculateQuantity(r.base_quantity,v.base,v.mine)===0).length;
+  let payload=MiniCore.buildPayload(snapshot,name,v.base,v.mine,rows);
+  let msg=rows.length?name+" ("+(isLiveProfile()?"실제 주문":"가상 주문")+")에 "+rows.length+"행을 저장합니다 (0주 "+z+"행)."+(modeChanged?" 전략 전환은 이 저장에 포함되지 않습니다.":""):"주문표를 비웁니다.";
+  return {kind:"table",payload:payload,summary:msg,tooBig:"주문표가 너무 큽니다(4096바이트 초과) · 행을 줄이세요"}}
+ if(m==="sheet"||m==="manual"){
+  if(!modeChanged)return null;
+  return {kind:"strategy",payload:{v:2,kind:"strategy",base_version:snapshot.version,profile:name,mode:m,params:{}},summary:name+" ("+(isLiveProfile()?"실제 주문":"가상 주문")+")의 전략을 "+MODE_LABELS[m]+"(으)로 바꿉니다 (바뀐 필드 0개).",tooBig:"전송 데이터가 너무 큽니다(4096바이트 초과)"}}
+ let vals=modeValues(m);if(!vals||typeof vals.error==="string")return null;
+ let fm=fieldMap(m),edits=pEdit[m]||{},params={},n=0;
+ Object.keys(edits).forEach(k=>{let f=fm[k];if(!f)return;params[k]=checkField(f,edits[k]);n++});
+ if(!n&&!modeChanged)return null;
+ return {kind:"strategy",payload:{v:2,kind:"strategy",base_version:snapshot.version,profile:name,mode:m,params:params},summary:name+" ("+(isLiveProfile()?"실제 주문":"가상 주문")+") · "+MODE_LABELS[m]+(modeChanged?" 전략으로 전환하고 ":" 설정 ")+"바뀐 필드 "+n+"개를 저장합니다.",tooBig:"전송 데이터가 너무 큽니다(4096바이트 초과) · 바뀐 항목을 줄여 나눠 저장하세요"}}
+function schedulePlan(){
+ let edits=Object.keys(sEdit).map(id=>({id:id,time:sEdit[id]}));
+ edits.forEach(e=>{if(!TRE.test(e.time))throw Error("시각은 HH:MM 또는 HH:MM:SS 형식이어야 합니다")});
+ let add=sAdd.map(a=>({profile:a.profile,time:a.time}));
+ if(!edits.length&&!add.length)return null;
+ return {kind:"schedule",payload:{v:2,kind:"schedule",base_version:snapshot.version,edits:edits,add:add},summary:"스케줄 시각 변경 "+edits.length+"건, 시트주문 추가 "+add.length+"건을 저장합니다.",tooBig:"전송 데이터가 너무 큽니다(4096바이트 초과) · 변경을 나눠 저장하세요"}}
+function currentPlan(){return tab==="order"?strategyPlan():tab==="sched"?schedulePlan():null}
+function otherDirty(kind){
+ if(kind==="table")return strategyDirty()||scheduleDirty();
+ if(kind==="schedule")return tableDirty()||strategyDirty();
+ return tableDirty()||scheduleDirty()||Object.keys(pEdit).some(m=>m!==selMode)}
+function ask(m,cb){if(webApp&&typeof webApp.showConfirm==="function")webApp.showConfirm(m,ok=>{if(ok)cb()});else if(confirm(m))cb()}
+function canSend(){return !!(webApp&&typeof webApp.sendData==="function"&&webApp.initData)}
+function refreshMain(){
+ if(!webApp||!webApp.MainButton||!canSend())return;
+ if(tab!=="order"&&tab!=="sched"){webApp.MainButton.hide();return}
+ webApp.MainButton.show();
+ let plan=null,bad=false;try{plan=currentPlan()}catch(e){bad=true}
+ (plan||bad?webApp.MainButton.enable():webApp.MainButton.disable())}
+function save(){
+ hide($("saveError"));hide($("formError"));
+ try{
+  let plan=currentPlan();if(!plan)return;
+  let json=JSON.stringify(plan.payload);
+  if(new TextEncoder().encode(json).length>4096)throw Error(plan.tooBig);
+  let msg=plan.summary+(otherDirty(plan.kind)?"\n다른 탭의 변경은 저장되지 않습니다.":"")+"\n저장하면 창이 닫히고 봇이 결과를 알려 줍니다.",
+  send=()=>{clearUndo();if(webApp.MainButton.showProgress)webApp.MainButton.showProgress();webApp.sendData(json)};
+  if(webApp&&typeof webApp.showConfirm==="function")webApp.showConfirm(msg,ok=>{if(ok)send()});else send()
+ }catch(e){showError($("saveError"),e.message)}}
+/* ---- 계좌 탭 ---- */
+const nf=(v,d)=>{if(v===null||v===undefined||v==="")return "-";let n=Number(v);return Number.isFinite(n)&&typeof v!=="boolean"?n.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}):String(v)};
+const nq=v=>{if(v===null||v===undefined||v==="")return "-";let n=Number(v);return Number.isFinite(n)?String(n):String(v)};
+const sgn=v=>{let n=Number(v);return Number.isFinite(n)&&v!==""&&v!==null?(n>0?"pos":n<0?"neg":""):""};
+function stamp(s){let d=new Date(s);if(!s||Number.isNaN(d.valueOf()))return String(s||"");return String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0")}
+function secState(acc,key){let s=acc[key+"_state"];if(s==="ok"||s==="failed"||s==="none")return s;return acc.state==="failed"?"failed":acc.state==="ok"?"ok":"none"}
+function secMsg(state,acc,what,btn){
+ if(state==="failed")return '<div class="msg err">조회 실패 · '+esc(acc.error||what+" 조회 실패")+'</div>';
+ return '<div class="msg warn">PC에서 아직 조회하지 않음 · 대화창에서 \''+esc(btn)+'\'를 누르세요</div>'}
+function tbl(head,body){return '<table class="stack"><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+body+'</tbody></table>'}
+function td(l,v,cls){return '<td data-l="'+esc(l)+'"'+(cls?' class="'+cls+'"':"")+'>'+v+'</td>'}
+function sideCls(s){return /매수|buy/i.test(s)?"pos":/매도|sell/i.test(s)?"neg":""}
+function renderAcct(){
+ let acc=currentProfile.account||{state:"none"},sm=acc.summary||{};
+ let st=acc.state==="failed"?"failed":acc.state==="ok"?"ok":"none";
+ $("acState").innerHTML=st==="failed"?'<div class="msg err">조회 실패 · '+esc(acc.error||"원인을 받지 못했습니다")+(acc.at?'<br><span class="note">PC 기준 '+esc(stamp(acc.at))+'</span>':"")+'</div>':st==="none"?'<div class="msg warn">PC에서 아직 조회하지 않음 · 대화창에서 \'잔고\'를 누르세요</div>':'';
+ let miss=st==="failed"?"조회 실패":"조회 안 됨";
+ let orderable=sm.orderable!==undefined?"$"+esc(nf(sm.orderable,2))+(sm.orderable_verified===false?' <span class="note">· 미검증</span>':""):esc(miss);
+ let ev=sm.eval_amount!==undefined&&sm.eval_amount!==""?esc(sm.eval_amount):esc(miss);
+ let pnl=sm.eval_pnl!==undefined&&sm.eval_pnl!==""?'<span class="'+sgn(String(sm.eval_pnl).replace(/[^0-9.\-]/g,""))+'">'+esc(sm.eval_pnl)+'</span>':esc(miss);
+ $("acSum").innerHTML='<div><span>주문가능금액</span><b>'+orderable+'</b></div><div><span>평가금액</span><b>'+ev+'</b></div><div><span>평가손익(미실현)</span><b>'+pnl+'</b></div><div><span>기준시간</span><b>'+esc(acc.at?stamp(acc.at):"-")+'</b></div>';
+ let hs=secState(acc,"holdings"),hb=$("acHoldBox");
+ if(hs!=="ok")hb.innerHTML=secMsg(hs,acc,"보유종목","잔고");
+ else if(!(acc.holdings||[]).length)hb.innerHTML=acc.holdings_omitted?'<div class="banner">일부만 표시 · 용량 때문에 보유종목 상세가 생략되었습니다 · 대화창 \'잔고\'를 누르세요</div>':'<p class="note">보유종목 없음</p>';
+ else hb.innerHTML=tbl(["종목","수량(주문가능)","평단","현재가","평가액","평가손익","손익률(%)"],acc.holdings.map(r=>'<tr>'+td("종목",esc(r.symbol))+td("수량(주문가능)",esc(nq(r.quantity))+"("+esc(nq(r.sell_able_qty))+")")+td("평단",esc(nf(r.avg_price,2)))+td("현재가",esc(nf(r.current_price,2)))+td("평가액",esc(nf(r.eval_amount,2)))+td("평가손익",esc(nf(r.pnl_amount,2)),sgn(r.pnl_amount))+td("손익률(%)",esc(nf(r.pnl_rate,2)),sgn(r.pnl_rate))+'</tr>').join(""));
+ let ps=secState(acc,"pending"),pb=$("acPendBox");
+ $("pdCnt").textContent=ps==="ok"?(acc.pending||[]).length+"건":"";
+ if(ps!=="ok")pb.innerHTML=secMsg(ps,acc,"미체결","미체결");
+ else if(!(acc.pending||[]).length)pb.innerHTML='<p class="note">미체결 없음</p>';
+ else pb.innerHTML=tbl(["선택","종목","매수/매도","미체결수량","가격"],acc.pending.map(r=>'<tr>'+td("선택",'<input type="checkbox" disabled aria-label="선택(취소는 PC에서만)">',"ckc")+td("종목",esc(r.symbol))+td("매수/매도",esc(r.side),sideCls(r.side))+td("미체결수량",esc(nq(r.quantity)))+td("가격",esc(nf(r.price,2)))+'</tr>').join(""));
+ let fs=secState(acc,"fills"),fb=$("acFillBox");
+ if(fs!=="ok")fb.innerHTML=secMsg(fs,acc,"체결","체결");
+ else if(!(acc.fills||[]).length)fb.innerHTML=acc.fills_omitted?'<div class="banner">일부만 표시 · 용량 때문에 체결 내역이 생략되었습니다 · 대화창 \'체결\'을 누르세요</div>':'<p class="note">최근 5거래일 체결 없음</p>';
+ else fb.innerHTML=tbl(["일자","종목","매매","체결","체결가"],acc.fills.map(r=>'<tr>'+td("일자",esc(r.date))+td("종목",esc(r.symbol))+td("매매",esc(r.side),sideCls(r.side))+td("체결",esc(nq(r.quantity)))+td("체결가",esc(nf(r.price,2)))+'</tr>').join(""))}
+/* ---- 스케줄 탭 ---- */
+const norm5=t=>String(t||"");
+function renderSchedule(){
+ let a=snapshot.schedule||[],box=$("schedule");box.replaceChildren();
+ $("schedOmitted").classList.toggle("hidden",!snapshot.schedule_omitted);
+ $("scheduleSummary").textContent="오늘 스케줄 · "+(a.length+sAdd.length)+"건";
+ if(!a.length&&!sAdd.length){let p=document.createElement("p");p.className="note";p.textContent=snapshot.schedule_omitted?"스케줄은 용량 때문에 생략되었습니다":"표시할 스케줄이 없습니다";box.append(p);return}
+ let list=a.map(x=>({x:x,add:-1})).concat(sAdd.map((x,i)=>({x:{id:"",profile:x.profile,label:"시트주문",time:x.time,status:"추가 예정",editable:false,auto:false},add:i})));
+ list.sort((p,q)=>norm5(p.x.time).localeCompare(norm5(q.x.time)));
+ list.forEach(it=>{let x=it.x,d=document.createElement("div"),auto=!!x.auto,ed=!!x.editable&&!auto&&it.add<0;
+  d.className="job"+(auto?" auto":"");
+  let tcell;
+  if(ed){let t=String(sEdit[x.id]!==undefined?sEdit[x.id]:x.time||"");tcell='<input type="time" aria-label="시각" data-id="'+esc(x.id)+'" value="'+esc(t)+'" '+(t.length>5?'step="1"':"")+'>'}
+  else tcell='<div class="tt">'+esc(x.time)+'</div>';
+  let sub=esc(x.profile||"");
+  if(it.add>=0)sub+=' · <button type="button" class="lnk" data-rmadd="'+it.add+'">추가 취소</button>';
+  else if(auto)sub+=' · 자동 생성 행입니다';
+  else if(!ed)sub+=' · 시각은 <button type="button" class="lnk" data-goto="order">전략 설정</button>에서 바꿉니다';
+  let st=String(x.status||"-"),cls=auto?"acc":it.add>=0?"warn":/오류|실패|차단|error|fail/i.test(st)?"bad":/완료|성공|ok|done/i.test(st)?"ok":"";
+  d.innerHTML=tcell+'<div><div class="t">'+esc(x.label||x.task||"")+'</div><div class="s">'+sub+'</div></div><span class="badge '+cls+'">'+esc(auto?"자동":st)+'</span>';
+  box.append(d)})}
+/* ---- 연동 탭 ---- */
+function renderLink(){
+ $("ver").textContent=String(snapshot.version||"");
+ $("tdate").textContent=(currentProfile.manual_table&&currentProfile.manual_table.trade_date)||"저장 안 함";
+ $("today").textContent=String(snapshot.trade_date||"");
+ $("gen").textContent=stamp(snapshot.generated_at)||String(snapshot.generated_at||"");
+ let l=snapshot.link||{},names={paired:"연결됨",connected:"연결됨",ok:"연결됨",disconnected:"연결 끊김",unpaired:"연결 안 됨",error:"오류",failed:"오류"};
+ $("linkState").textContent=l.state?(names[l.state]||l.state)+(l.chat?" · 채팅 "+l.chat:""):"알 수 없음"+(l.chat?" · 채팅 "+l.chat:"");
+ let plan=null,err="",which=lastEditTab==="sched"?"스케줄 탭":"전략 탭";
+ try{plan=lastEditTab==="sched"?schedulePlan():strategyPlan()}catch(e){err=e.message}
+ $("payloadFor").textContent="("+which+")";
+ let txt=plan?JSON.stringify(plan.payload):"",bytes=txt?new TextEncoder().encode(txt).length:0;
+ $("payload").textContent=err?"저장할 수 없는 상태 · "+err:plan?JSON.stringify(plan.payload,null,2):"저장할 변경 없음";
+ $("meter").className="meter"+(bytes>4096?" over":"");$("meter").firstElementChild.style.width=Math.min(100,bytes/4096*100)+"%";
+ $("bytes").textContent=new Intl.NumberFormat("ko-KR").format(bytes)+" / 4,096 바이트"+(bytes>4096?" · 한도 초과, 나눠서 보내야 합니다":"")}
+/* ---- 프로필·탭 ---- */
+function loadProfile(name){currentProfile=snapshot.profiles.find(p=>p.name===name);if(!currentProfile)throw Error("계정 정보를 찾을 수 없습니다");
+ let live=currentProfile.execution_mode==="live"||currentProfile.execution_mode==="real";$("mode").textContent=live?"실제 주문":"가상 주문";$("mode").className="chip "+(live?"live":"virt");$("mode").setAttribute("aria-label","주문 실행 방식: "+$("mode").textContent);
+ let t=currentProfile.manual_table||{},date=t.trade_date||snapshot.trade_date||"";$("tradeDate").textContent=date;
+ let stale=!!(t.trade_date&&snapshot.trade_date&&t.trade_date!==snapshot.trade_date);$("stale").textContent=stale?"지난 거래일("+t.trade_date+") 주문표입니다 · 이대로는 발주되지 않습니다. 확인 후 저장하면 오늘("+snapshot.trade_date+") 주문표로 바뀝니다.":"";$("stale").classList.toggle("hidden",!stale);
+ $("baseAmount").value=t.base_amount==null?"":String(t.base_amount);$("mySeed").value=t.my_seed==null?"":String(t.my_seed);
+ rows=(t.rows||[]).map(r=>({symbol:String(r.symbol||"").toUpperCase(),side:String(r.side||""),order_type:String(r.order_type||""),price:String(r.price==null?"":r.price),base_quantity:String(r.base_quantity==null?"":r.base_quantity)}));
+ setEditing(!currentProfile.rows_omitted);clearUndo();cancelEdit();hide($("saveError"));
+ pEdit={};selMode=currentProfile.mode||"";
+ baseline=key();renderRows();drawStrat();renderAcct();renderLink();$("na").value=name;dirty()}
+function showTab(v){if(VIEWS.indexOf(v)<0)return;tab=v;if(v==="order"||v==="sched")lastEditTab=v;
+ document.querySelectorAll(".tabs [data-v]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
+ VIEWS.forEach(k=>{$("v-"+k).hidden=k!==v});hide($("saveError"));
+ if(v==="acct")renderAcct();if(v==="link")renderLink();if(v==="sched")renderSchedule();refreshMain()}
+function viewParam(hash){const text=String(hash||"").replace(/^[#?]/,"");for(const part of text.split(/[&#?]/)){if(part.slice(0,5)==="view=")return part.slice(5)}return ""}
+function launchDiag(){const h=String(window.__MERITZ_LAUNCH_HASH__||location.hash||"");const keys=h.replace(/^#/,"").split(/[&#?]/).filter(Boolean).map(p=>{const k=p.split("=")[0];return k==="s"?"s("+(p.length-2)+"자)":k});return "해시 "+h.length+"자 ["+(keys.join(", ")||"없음")+"] · 쿼리 "+String(location.search||"").length+"자 · 화면 v2(5탭)"}
+async function start(){try{applyTheme();
+ let launch=window.__MERITZ_LAUNCH_HASH__||location.hash;
+ let enc=MiniCore.snapshotParam(launch)||MiniCore.snapshotParam(location.search);if(!enc)throw Error(MISSING);
+ snapshot=await MiniCore.decodeSnapshot(enc);if(!snapshot||!Array.isArray(snapshot.profiles)||!snapshot.profiles.length)throw Error(MISSING);
+ let d=new Date(snapshot.generated_at);$("generatedAt").textContent=Number.isNaN(d.valueOf())?String(snapshot.generated_at||""):String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+ $("truncated").classList.toggle("hidden",!snapshot.truncated);
+ snapshot.profiles.forEach(p=>{let label=p.alias?p.name+" · "+p.alias:p.name;for(const id of ["profile","na"]){let o=document.createElement("option");o.value=p.name;o.textContent=label;$(id).append(o)}});
+ let selected=snapshot.profiles[0].name;
+ $("profile").onchange=function(){let next=this.value;this.value=selected;if(profileBoundDirty())ask("저장하지 않은 변경이 사라집니다. 계정을 바꿀까요?",()=>{selected=next;this.value=next;loadProfile(next)});else{selected=next;loadProfile(next)}};
+ ["baseAmount","mySeed"].forEach(id=>$(id).oninput=renderRows);$("baseQuantity").oninput=calcPreview;$("symbol").oninput=function(){this.value=this.value.toUpperCase()};
+ $("add").onclick=addRow;$("cancel").onclick=cancelEdit;
+ $("undo").querySelector("button").onclick=()=>{if(lastDeleted){if(editIdx>=0)cancelEdit();rows.splice(lastDeleted.index,0,lastDeleted.row);clearUndo();renderRows()}};
+ document.querySelectorAll("[data-side]").forEach(b=>b.onclick=function(){setSide(this.dataset.side);calcPreview()});
+ document.querySelectorAll(".tabs [data-v]").forEach(b=>b.onclick=function(){showTab(this.dataset.v)});
+ $("strat").onclick=e=>{let b=e.target.closest("button");if(!b||b.disabled)return;let k=b.dataset.k;if(k===selMode)return;if(!modeUsable(k))return;selMode=k;hide($("saveError"));drawStrat();dirty()};
+ $("params").addEventListener("input",onParamEvent);$("params").addEventListener("change",onParamEvent);
+ $("schedule").addEventListener("input",e=>{let id=e.target.dataset&&e.target.dataset.id;if(!id)return;let row=(snapshot.schedule||[]).find(x=>String(x.id)===id);if(!row)return;const n=t=>String(t).length===5?t+":00":String(t);let v=e.target.value;if(v===""||n(v)===n(row.time))delete sEdit[id];else sEdit[id]=v;hide($("saveError"));dirty()});
+ $("schedule").addEventListener("click",e=>{let b=e.target.closest("button");if(!b)return;if(b.dataset.goto)showTab("order");if(b.dataset.rmadd!=null){sAdd.splice(Number(b.dataset.rmadd),1);renderSchedule();dirty()}});
+ $("addJob").onclick=()=>{hide($("saveError"));let t=$("nt").value;if(!t){showError($("saveError"),"추가할 시각을 입력하세요");return}sAdd.push({profile:$("na").value,time:t});renderSchedule();dirty()};
+ $("acClose").onclick=()=>{if(webApp&&typeof webApp.close==="function")webApp.close()};
+ renderSchedule();loadProfile(selected);$("app").classList.remove("hidden");
+ let view=viewParam(launch)||viewParam(location.search);if(VIEWS.indexOf(view)>=0&&view!=="order")showTab(view);
+ if(!canSend()){showError($("sendUnavailable"),"텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다");if(webApp&&webApp.MainButton)webApp.MainButton.disable()}else{webApp.MainButton.setText("PC에 저장");webApp.MainButton.onClick(save);webApp.MainButton.show();refreshMain()}
+ }catch(e){showError($("fatal"),MISSING+"\n텔레그램 봇 대화창에서 '메뉴'를 보내면 새 버튼을 받습니다."+(e.message&&e.message!==MISSING?"\n"+e.message:"")+"\n진단: "+launchDiag())}}
+if(webApp){webApp.ready();webApp.expand();if(typeof webApp.onEvent==="function")webApp.onEvent("themeChanged",applyTheme)}start()})();
 </script></body></html>

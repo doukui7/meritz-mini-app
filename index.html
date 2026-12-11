@@ -1,109 +1,21 @@
-<!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-  <title>메리츠 주문표</title>
-  <script>window.__MERITZ_LAUNCH_HASH__ = location.hash;</script>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    :root { color-scheme:light dark; --accent:var(--tg-theme-button-color,#3390ec); --accent-text:var(--tg-theme-button-text-color,#fff); --surface:var(--tg-theme-secondary-bg-color,#f4f4f5); --card:var(--tg-theme-bg-color,#fff); --text:var(--tg-theme-text-color,#171717); --hint:var(--tg-theme-hint-color,#71717a); --danger:#df2f45; --buy:#e5484d; --sell:#3390ec; --amber:#a16207; }
-    * { box-sizing:border-box; }
-    body { margin:0; padding:14px 12px 112px; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--surface); color:var(--text); }
-    main { max-width:620px; margin:auto; }
-    section,.card { background:var(--card); border:1px solid color-mix(in srgb,var(--hint) 18%,transparent); border-radius:18px; padding:16px; margin:0 0 12px; box-shadow:0 2px 10px rgba(0,0,0,.035); }
-    h1 { font-size:22px; letter-spacing:-.03em; margin:4px 2px 14px; } h2 { font-size:17px; margin:0 0 12px; letter-spacing:-.02em; }
-    label { display:block; margin:9px 0 5px; font-size:13px; font-weight:700; color:var(--hint); } input,select,button { width:100%; min-height:44px; border:1px solid var(--hint); border-radius:12px; padding:10px 12px; font:inherit; background:var(--card); color:var(--text); }
-    button { background:var(--accent); color:var(--accent-text); border:0; font-weight:800; cursor:pointer; }
-    button:disabled,input:disabled,select:disabled { opacity:.58; }
-    .required { color:var(--danger); font-weight:700; }
-    .once-input { background:#ffe1ea; color:#18181b; border:1.5px solid var(--danger); }
-    .daily-input { background:#fff; color:#18181b; border:1.5px solid var(--danger); }
-    .legend { margin:0 0 14px; font-size:12px; line-height:1.8; }
-    .legend span { display:inline-block; padding:0 6px; border-radius:6px; color:#18181b; }
-    .legend .computed-key { background:#e4e4e7; border:1px dashed #8b8b93; }
-    .computed { background:color-mix(in srgb,var(--hint) 12%,var(--card)); color:var(--text); border:1px dashed color-mix(in srgb,var(--hint) 70%,transparent); border-radius:12px; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-    .account-line { display:flex; align-items:flex-end; gap:10px; }
-    .account-line>div { flex:1; }
-    .meta { display:grid; grid-template-columns:auto 1fr; gap:5px 12px; margin-top:12px; padding-top:12px; border-top:1px solid color-mix(in srgb,var(--hint) 18%,transparent); font-size:12px; }
-    .meta>span:nth-child(odd) { color:var(--hint); }
-    .badge { display:inline-flex; align-items:center; justify-content:center; min-height:28px; width:auto; border-radius:999px; padding:3px 10px; background:color-mix(in srgb,var(--accent) 14%,var(--card)); color:var(--accent); border:1px solid color-mix(in srgb,var(--accent) 35%,transparent); font-size:12px; }
-    .banner,.error { padding:10px; border-radius:8px; margin:8px 0; } .banner { background:#fff0b3; color:#5f4600; } .error { background:#ffd9d6; color:#7d1109; white-space:pre-wrap; }
-    .hidden { display:none !important; } .muted { color:var(--hint); }
-    .seed-card { padding:14px; border-radius:16px; background:linear-gradient(135deg,color-mix(in srgb,#ffe1ea 75%,var(--card)),var(--card)); border:1px solid color-mix(in srgb,var(--danger) 24%,transparent); margin-bottom:14px; }
-    .seed-card .grid { align-items:end; }
-    .seed-ratio { display:flex; align-items:center; justify-content:space-between; margin-top:10px; padding:12px; border-radius:12px; background:color-mix(in srgb,var(--hint) 10%,var(--card)); border:1px dashed color-mix(in srgb,var(--hint) 60%,transparent); }
-    .seed-ratio span { color:var(--hint); font-weight:700; } .seed-ratio b { font-size:25px; letter-spacing:-.04em; }
-    #rows:empty::after { content:"아직 추가한 주문이 없습니다"; display:block; padding:18px; text-align:center; color:var(--hint); border:1px dashed color-mix(in srgb,var(--hint) 45%,transparent); border-radius:14px; margin-bottom:12px; }
-    .row { background:var(--card); border:1px solid color-mix(in srgb,var(--hint) 18%,transparent); border-radius:15px; padding:13px; margin:0 0 9px; }
-    .row-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .row-title { display:flex; align-items:center; gap:8px; font-size:16px; } .side-buy { color:var(--buy); } .side-sell { color:var(--sell); }
-    .row-head button { width:auto; min-height:36px; padding:6px 11px; color:var(--danger); background:color-mix(in srgb,var(--danger) 10%,var(--card)); }
-    .row-data { display:grid; grid-template-columns:1fr 1fr; gap:7px 10px; margin-top:10px; padding:11px; font-size:13px; }
-    .row-data span:nth-child(odd) { color:var(--hint); } .row-data span:nth-child(even) { text-align:right; font-weight:700; }
-    .row-data .quantity-value { font-size:20px; color:var(--text); } .row-data .quantity-zero { font-size:14px; color:var(--amber); }
-    .add-card { background:color-mix(in srgb,var(--card) 94%,var(--accent)); }
-    .side-segment { display:grid; grid-template-columns:1fr 1fr; gap:4px; min-height:44px; padding:4px; background:#fff; border:1.5px solid var(--danger); border-radius:12px; }
-    .side-segment button { min-height:34px; padding:5px; color:#52525b; background:transparent; border-radius:9px; }
-    .side-segment button.active[data-side="매수"] { background:#ffe4e6; color:#c82535; } .side-segment button.active[data-side="매도"] { background:#e2f1ff; color:#1874bd; }
-    #side { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
-    #add { margin-top:14px; }
-    .schedule-list .row { box-shadow:none; } .schedule-list .row-data { margin-top:0; }
-    .sticky-save { position:fixed; z-index:10; left:0; right:0; bottom:0; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:color-mix(in srgb,var(--card) 94%,transparent); border-top:1px solid color-mix(in srgb,var(--hint) 22%,transparent); backdrop-filter:blur(14px); }
-    .sticky-save-inner { max-width:620px; margin:auto; } .safety-note { margin:0; padding:10px 12px; border:0; border-radius:12px; background:#fff7dd; color:#714f00; box-shadow:none; font-size:12px; font-weight:750; }
-    .save-hint { margin-top:5px; text-align:center; color:var(--hint); font-size:11px; }
-    @media(max-width:380px) { body{padding-left:8px;padding-right:8px}.grid{grid-template-columns:1fr}.account-line{align-items:stretch;flex-direction:column;gap:0}.row-data{font-size:12px}.sticky-save{padding-left:8px;padding-right:8px} }
-  </style>
-</head>
-<body>
-<main>
-  <h1>메리츠 수동 주문표</h1>
-  <div id="fatal" class="error hidden"></div>
-  <div id="app" class="hidden">
-    <section>
-      <div class="account-line"><div><label for="profile">계정</label><select id="profile"></select></div><b id="mode" class="badge"></b></div>
-      <div class="meta"><span>거래일</span><span id="tradeDate"></span><span>생성 시각</span><span id="generatedAt"></span></div>
-      <div id="truncated" class="banner hidden">일부만 표시</div>
-      <div id="omitted" class="error hidden">행이 많아 휴대폰에서 편집할 수 없습니다 · PC에서 편집하세요</div>
-    </section>
-    <section id="editor">
-      <h2>수동 주문표</h2>
-      <p class="legend muted"><span class="once-input">연분홍 칸</span> 한 번 설정 · <span class="daily-input">흰 칸</span> 매일 입력 · <span class="computed-key">회색 칸</span> 자동 계산</p>
-      <div class="seed-card">
-        <div class="grid">
-          <div><label class="required" for="baseAmount">기준금액</label><input id="baseAmount" class="once-input" inputmode="decimal"></div>
-          <div><label class="required" for="mySeed">나의 시드</label><input id="mySeed" class="once-input" inputmode="decimal"></div>
-        </div>
-        <div class="seed-ratio computed"><span>주문수량 배율</span><b id="seedRatio">× —</b></div>
-      </div>
-      <div id="seedError" class="error hidden">기준금액과 나의 시드를 모두 입력하세요</div>
-      <div id="rows"></div>
-      <div class="card add-card">
-        <h2>행 추가</h2>
-        <label class="required" for="symbol">종목</label><input id="symbol" class="daily-input" autocapitalize="characters">
-        <div class="grid">
-          <div><label class="required" for="side">매수/매도</label><select id="side" class="daily-input"><option>매수</option><option>매도</option></select><div class="side-segment" role="group" aria-label="매수/매도"><button type="button" class="active" data-side="매수">매수</button><button type="button" data-side="매도">매도</button></div></div>
-          <div><label class="required" for="orderType">주문유형</label><select id="orderType" class="daily-input"><option>시장가</option><option>지정가</option><option>LOC</option><option>MOO</option><option>MOC</option><option>TWAP</option></select></div>
-          <div><label class="required" for="price">가격</label><input id="price" class="daily-input" inputmode="decimal"></div>
-          <div><label class="required" for="baseQuantity">기준수량</label><input id="baseQuantity" class="daily-input" inputmode="numeric"></div>
-        </div>
-        <button id="add" type="button">행 추가</button>
-      </div>
-      <div id="formError" class="error hidden"></div>
-    </section>
-    <section><h2>스케줄</h2><div id="schedule" class="schedule-list"></div></section>
-    <div class="sticky-save"><div class="sticky-save-inner"><section class="safety-note">휴대폰은 주문표 입력·저장만 합니다. 발주는 PC의 시트주문·스케줄에서만 나갑니다.</section><div class="save-hint">저장은 텔레그램 하단의 ‘PC에 저장’ 버튼을 사용하세요</div><div id="sendUnavailable" class="error hidden">텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다</div></div></div>
-  </div>
-</main>
-
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>메리츠 주문표</title>
+<script>window.__MERITZ_LAUNCH_HASH__ = location.hash;</script><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:light;--accent:var(--tg-theme-button-color,#2878d0);--surface:var(--tg-theme-secondary-bg-color,#f4f4f5);--card:var(--tg-theme-bg-color,#fff);--text:var(--tg-theme-text-color,#171717);--hint:var(--tg-theme-hint-color,#62626b);--req:#c42a3b;--buy:#c42a3b;--sell:#1d6fd1;--warn-text:#8a5a00;--warn-bg:#fff4d6;--err-text:#b42335;--err-bg:#fde8e6;--live:#c42a3b;--virt:#11734b}html[data-theme=dark]{color-scheme:dark;--surface:var(--tg-theme-secondary-bg-color,#171719);--card:var(--tg-theme-bg-color,#242427);--text:var(--tg-theme-text-color,#f4f4f5);--hint:var(--tg-theme-hint-color,#b7b7bf);--req:#ff8a98;--buy:#ff8a98;--sell:#5eb5f7;--warn-text:#f2c14e;--warn-bg:#2e2410;--err-text:#ff8a98;--err-bg:#3a1915;--live:#ff6b7d;--virt:#4fd39a}*{box-sizing:border-box}body{margin:0;padding:0 12px 24px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);color:var(--text)}main{max-width:620px;margin:auto}button,input,select{min-height:44px;border-radius:11px;font:inherit}input,select{width:100%;padding:9px 11px;color:#18181b}input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}button{cursor:pointer}button:disabled,input:disabled,select:disabled{opacity:.58}label{display:block;margin:8px 0 4px;color:var(--req);font-size:13px;font-weight:700}.hidden{display:none!important}.muted,.fmt{color:var(--hint)}.app-header{position:sticky;z-index:5;top:0;padding:10px 0 8px;background:var(--surface)}.account-line{display:flex;gap:8px;align-items:center}#profile{flex:1;height:44px;font-size:16px;font-weight:700;background:var(--card);color:var(--text);border:1px solid color-mix(in srgb,var(--hint) 45%,transparent)}#mode{display:inline-flex;height:32px;padding:0 12px;align-items:center;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:800}#mode.live{color:#fff;background:var(--live)}#mode.virtual{color:var(--virt);background:transparent;border:1.5px solid var(--virt)}.meta{display:flex;align-items:center;gap:4px;margin-top:6px;color:var(--hint);font-size:13px}#dirty{margin-left:auto;padding:2px 7px;border-radius:999px;white-space:nowrap;font-size:12px;font-weight:700}#dirty.changed{color:var(--warn-text);background:var(--warn-bg)}.banner,.error{margin:8px 0;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.45;white-space:pre-wrap}.banner{color:var(--warn-text);background:var(--warn-bg)}.error{color:var(--err-text);background:var(--err-bg)}.legend{margin:8px 0;font-size:12px;white-space:nowrap}.seed-card,.card,.row{background:var(--card);border:1px solid color-mix(in srgb,var(--hint) 22%,transparent)}.seed-card{padding:12px;border-radius:14px;border-color:color-mix(in srgb,var(--req) 30%,transparent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.once-input{background:#ffe1ea;border:1.5px solid #c42a3b}.daily-input{background:#fff;border:1.5px solid #c42a3b}.fmt{min-height:18px;padding-top:2px;font-size:12px}.seed-ratio{display:flex;height:44px;margin-top:8px;padding:8px 12px;align-items:center;justify-content:space-between;border-radius:11px;background:color-mix(in srgb,var(--hint) 10%,var(--card));border:1px dashed color-mix(in srgb,var(--hint) 65%,transparent)}.seed-ratio span{color:var(--hint);font-weight:700}.seed-ratio b{font-size:22px;font-weight:800}.orders-heading{margin:16px 0 8px;font-size:16px;font-weight:800}#rows:empty:after{content:"아직 추가한 주문이 없습니다 · 아래에서 행을 추가하세요";display:block;padding:16px;text-align:center;color:var(--hint);border:1px dashed color-mix(in srgb,var(--hint) 45%,transparent);border-radius:14px}.row{display:grid;grid-template-columns:1fr auto;gap:8px 10px;padding:12px;margin-bottom:8px;border-radius:14px}.row-title{display:flex;gap:7px;align-items:center;font-size:17px;font-weight:800}.side-pill{padding:2px 7px;border-radius:999px;font-size:13px;font-weight:800}.side-buy{color:var(--buy);background:color-mix(in srgb,var(--buy) 12%,transparent)}.side-sell{color:var(--sell);background:color-mix(in srgb,var(--sell) 12%,transparent)}.quantity{align-self:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.quantity.zero{color:var(--warn-text);font-size:14px}.computed{align-self:center;padding:6px 10px;border:1px dashed color-mix(in srgb,var(--hint) 65%,transparent);border-radius:9px;color:var(--hint);background:color-mix(in srgb,var(--hint) 9%,var(--card));font-size:13px}.remove{min-width:56px;height:44px;color:var(--err-text);background:transparent;border:1px solid color-mix(in srgb,var(--hint) 40%,transparent)}#undo{display:flex;min-height:52px;margin-bottom:10px;padding:4px 4px 4px 12px;align-items:center;gap:8px;background:var(--card);border:1px solid color-mix(in srgb,var(--hint) 25%,transparent);border-radius:12px}#undo span{flex:1}#undo button{min-width:72px;color:var(--accent);font-weight:800;background:transparent;border:0}.card{margin-top:12px;padding:12px;border-radius:14px}h2{margin:0 0 8px;font-size:16px}.symbol-field{grid-column:1/-1}#side{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.side-segment{display:grid;grid-template-columns:1fr 1fr;gap:4px;min-height:44px;padding:4px;background:#fff;border:1.5px solid #c42a3b;border-radius:11px}.side-segment button{min-height:34px;padding:4px;color:#52525b;background:transparent;border:0;border-radius:8px}.side-segment button.active[data-side="매수"]{color:#c42a3b;background:#ffe4e6}.side-segment button.active[data-side="매도"]{color:#1d6fd1;background:#e2f1ff}#add{width:100%;height:48px;margin-top:12px;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card));border:1.5px solid var(--accent);font-weight:800}details{margin-top:12px}summary{min-height:44px;padding:11px 2px;font-weight:800;cursor:pointer}.schedule-item{padding:10px 12px;border-top:1px solid color-mix(in srgb,var(--hint) 22%,transparent)}.schedule-time{font-weight:800;font-variant-numeric:tabular-nums}.footer{margin-top:20px;color:var(--hint);font-size:12px}.safety-note{padding:10px 12px;color:var(--warn-text);background:var(--warn-bg);border-radius:12px;font-weight:700}.save-hint{margin-top:8px}#fatal{margin-top:12px;padding:16px}@media(max-width:360px){body{padding-left:10px;padding-right:10px}.grid{gap:8px}.legend{font-size:11px}.meta{font-size:12px}}
+</style></head><body><main><div id="fatal" class="error hidden" role="alert"></div><div id="app" class="hidden">
+<header class="app-header"><div class="account-line"><select id="profile" aria-label="계정"></select><b id="mode" aria-label="주문 실행 방식"></b></div><div class="meta">거래일 <span id="tradeDate"></span><span>·</span><span id="generatedAt"></span> 기준 <span id="dirty">변경 없음</span></div></header>
+<div id="sendUnavailable" class="error hidden" role="alert">텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다</div><div id="stale" class="banner hidden" role="alert"></div><div id="truncated" class="banner hidden">일부만 표시 · 스케줄 또는 일부 계정의 행이 빠졌습니다</div><div id="omitted" class="error hidden">행이 많아 휴대폰에서 편집할 수 없습니다 · PC에서 편집하세요</div><div id="formError" class="error hidden" role="alert"></div>
+<section id="editor"><p class="legend muted">연분홍=한 번 · 흰색=매일 · 회색=자동</p><div class="seed-card"><div class="grid"><div><label for="baseAmount">기준금액</label><input id="baseAmount" class="once-input" inputmode="decimal"><div id="baseAmountFmt" class="fmt"></div></div><div><label for="mySeed">나의 시드</label><input id="mySeed" class="once-input" inputmode="decimal"><div id="mySeedFmt" class="fmt"></div></div></div><div class="seed-ratio"><span>주문수량 배율</span><b id="seedRatio">× —</b></div></div><div id="seedError" class="error hidden">기준금액과 나의 시드를 모두 입력하세요</div><div id="ordersHeading" class="orders-heading">주문 0건 · 0주 0건</div><div id="rows"></div><div id="undo" class="hidden"><span></span><button type="button">되돌리기</button></div>
+<div class="card"><h2>행 추가</h2><div class="grid"><div class="symbol-field"><label for="symbol">종목</label><input id="symbol" class="daily-input" autocapitalize="characters"></div><div><label for="side">매수/매도</label><select id="side" class="daily-input"><option>매수</option><option>매도</option></select><div class="side-segment" role="group" aria-label="매수/매도"><button type="button" class="active" data-side="매수" aria-pressed="true">매수</button><button type="button" data-side="매도" aria-pressed="false">매도</button></div></div><div><label for="orderType">주문유형</label><select id="orderType" class="daily-input"><option>시장가</option><option>지정가</option><option>LOC</option><option>MOO</option><option>MOC</option><option>TWAP</option></select></div><div><label for="price">가격</label><input id="price" class="daily-input" inputmode="decimal"></div><div><label for="baseQuantity">기준수량</label><input id="baseQuantity" class="daily-input" inputmode="numeric"></div></div><button id="add" type="button">행 추가</button></div></section>
+<details><summary id="scheduleSummary">스케줄 보기 (읽기 전용) · 0건</summary><div id="schedule"></div></details><footer class="footer"><div class="safety-note">휴대폰은 주문표 입력·저장만 합니다. 발주는 PC의 시트주문·스케줄에서만 나갑니다.</div><div class="save-hint">저장은 텔레그램 하단의 'PC에 저장' 버튼으로 합니다. 저장하면 이 창이 닫히고 봇이 결과를 답장합니다.</div></footer></div></main>
 <script id="core">
 (function (root) {
   "use strict";
   // 텔레그램은 버튼 주소의 해시 뒤에 "&tgWebAppData=..." 같은 실행 정보를 덧붙인다.
   function snapshotParam(hash) {
-    const text = String(hash || "").replace(/^#/, "");
-    for (const part of text.split("&")) {
+    // 앱마다 "&" 또는 "#"로 덧붙이므로 둘 다 구분자로 본다. 쿼리(?s=)도 읽는다.
+    const text = String(hash || "").replace(/^[#?]/, "");
+    for (const part of text.split(/[&#?]/)) {
       if (part.slice(0, 2) === "s=" && part.length > 2) return part.slice(2);
     }
     return "";
@@ -130,85 +42,12 @@
 })(globalThis);
 </script>
 <script>
-(function () {
-  "use strict";
-  const MISSING = "PC에서 받은 주문표 정보가 없습니다 · 봇에서 '주문표 열기'로 다시 여세요";
-  const $ = function (id) { return document.getElementById(id); };
-  let snapshot, currentProfile, rows = [];
-  const webApp = globalThis.Telegram && Telegram.WebApp;
-  function showError(target, message) { target.textContent = message; target.classList.remove("hidden"); }
-  function hide(target) { target.classList.add("hidden"); }
-  function setEditing(enabled) { $("editor").querySelectorAll("input,select,button").forEach(function (el) { el.disabled = !enabled; }); }
-  function validateRow(row) {
-    if (!row.symbol.trim()) throw new Error("종목을 입력하세요");
-    const price = Number(row.price); if (row.price === "" || !Number.isFinite(price) || price < 0) throw new Error("가격은 0 이상의 숫자여야 합니다");
-    const qty = Number(row.base_quantity); if (!Number.isFinite(qty) || qty <= 0) throw new Error("기준수량은 0보다 커야 합니다");
-  }
-  function seedValues() { return {base:$("baseAmount").value.trim(), mine:$("mySeed").value.trim()}; }
-  function renderRows() {
-    const values = seedValues(); $("rows").replaceChildren(); hide($("seedError"));
-    const base=Number(values.base),mine=Number(values.mine); $("seedRatio").textContent=values.base!==""&&values.mine!==""&&Number.isFinite(base)&&Number.isFinite(mine)&&base!==0?"× "+String(Math.round(mine/base*1000)/1000):"× —";
-    rows.forEach(function (row, index) {
-      let calculated;
-      try { calculated = MiniCore.calculateQuantity(row.base_quantity, values.base, values.mine); }
-      catch (error) { calculated = "-"; showError($("seedError"), error.message); }
-      const card = document.createElement("div"); card.className = "row";
-      const head = document.createElement("div"); head.className = "row-head";
-      const title = document.createElement("b"); title.className="row-title"; const symbol=document.createElement("span"),side=document.createElement("span"); symbol.textContent=row.symbol; side.textContent=row.side; side.className=row.side==="매수"?"side-buy":"side-sell"; title.append(symbol,side);
-      const remove = document.createElement("button"); remove.type = "button"; remove.textContent = "삭제"; remove.addEventListener("click", function () { rows.splice(index, 1); renderRows(); });
-      head.append(title, remove);
-      const data = document.createElement("div"); data.className = "row-data computed";
-      [["주문유형",row.order_type],["가격",row.price],["기준수량",row.base_quantity],["계산수량",calculated === 0 ? "0주 · 발주 안 함" : calculated + "주"]].forEach(function (pair) { const a=document.createElement("span"),b=document.createElement("span"); a.textContent=pair[0]; b.textContent=pair[1]; if(pair[0]==="계산수량")b.className=calculated===0?"quantity-value quantity-zero":"quantity-value"; data.append(a,b); });
-      card.append(head,data); $("rows").append(card);
-    });
-  }
-  function selectProfile(name) {
-    currentProfile = snapshot.profiles.find(function (profile) { return profile.name === name; });
-    if (!currentProfile) throw new Error("계정 정보를 찾을 수 없습니다");
-    $("mode").textContent = currentProfile.execution_mode === "real" ? "실제" : "가상";
-    const table = currentProfile.manual_table || {};
-    $("tradeDate").textContent = table.trade_date || snapshot.trade_date;
-    $("baseAmount").value = table.base_amount == null ? "" : String(table.base_amount);
-    $("mySeed").value = table.my_seed == null ? "" : String(table.my_seed);
-    rows = (table.rows || []).map(function (row) { return {symbol:String(row.symbol || "").toUpperCase(),side:String(row.side || ""),order_type:String(row.order_type || ""),price:String(row.price == null ? "" : row.price),base_quantity:String(row.base_quantity == null ? "" : row.base_quantity)}; });
-    $("omitted").classList.toggle("hidden", !currentProfile.rows_omitted); setEditing(!currentProfile.rows_omitted); renderRows(); updateMainButton();
-  }
-  function updateMainButton() { if (webApp && webApp.MainButton) currentProfile && !currentProfile.rows_omitted ? webApp.MainButton.enable() : webApp.MainButton.disable(); }
-  function renderSchedule() {
-    $("schedule").replaceChildren(); const items = snapshot.schedule || [];
-    if (!items.length) { $("schedule").textContent = "표시할 스케줄이 없습니다"; return; }
-    items.forEach(function (item) { const card=document.createElement("div"); card.className="row-data row"; [["전략명",item.name],["계정",item.profile],["전략",item.task],["실행시간(KST)",item.time],["현재상태",item.status]].forEach(function(pair){const a=document.createElement("span"),b=document.createElement("span");a.textContent=pair[0];b.textContent=pair[1] == null ? "" : String(pair[1]);card.append(a,b);}); $("schedule").append(card); });
-  }
-  function addRow() {
-    hide($("formError")); const row={symbol:$("symbol").value.trim().toUpperCase(),side:$("side").value,order_type:$("orderType").value,price:$("price").value.trim(),base_quantity:$("baseQuantity").value.trim()};
-    try { validateRow(row); rows.push(row); $("symbol").value=$("price").value=$("baseQuantity").value=""; renderRows(); } catch(error) { showError($("formError"), error.message); }
-  }
-  function save() {
-    hide($("formError"));
-    try {
-      rows.forEach(validateRow); const values=seedValues(); MiniCore.calculateQuantity(1,values.base,values.mine);
-      const json=JSON.stringify(MiniCore.buildPayload(snapshot,currentProfile.name,values.base,values.mine,rows));
-      if (new TextEncoder().encode(json).length > 4096) throw new Error("주문표가 너무 큽니다(4096바이트 초과) · 행을 줄이세요");
-      webApp.sendData(json);
-    } catch(error) { showError($("formError"), error.message); }
-  }
-  async function start() {
-    try {
-      const encoded=MiniCore.snapshotParam(window.__MERITZ_LAUNCH_HASH__ || location.hash); if (!encoded) throw new Error(MISSING);
-      snapshot=await MiniCore.decodeSnapshot(encoded); if (!snapshot || !Array.isArray(snapshot.profiles) || !snapshot.profiles.length) throw new Error(MISSING);
-      $("generatedAt").textContent=snapshot.generated_at; $("truncated").classList.toggle("hidden",!snapshot.truncated);
-      snapshot.profiles.forEach(function(profile){const option=document.createElement("option"); option.value=profile.name; option.textContent=profile.alias ? profile.name+" · "+profile.alias : profile.name; $("profile").append(option);});
-      $("profile").addEventListener("change",function(){selectProfile(this.value);}); $("baseAmount").addEventListener("input",renderRows); $("mySeed").addEventListener("input",renderRows); $("symbol").addEventListener("input",function(){this.value=this.value.toUpperCase();}); $("add").addEventListener("click",addRow);
-      document.querySelectorAll("[data-side]").forEach(function(button){button.addEventListener("click",function(){ $("side").value=this.dataset.side; document.querySelectorAll("[data-side]").forEach(function(item){item.classList.toggle("active",item===button);}); });});
-      renderSchedule(); selectProfile(snapshot.profiles[0].name); $("app").classList.remove("hidden");
-      const canSend=webApp && typeof webApp.sendData === "function" && webApp.initData;
-      if (!canSend) { showError($("sendUnavailable"),"텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다"); if(webApp&&webApp.MainButton) webApp.MainButton.disable(); }
-      else { webApp.MainButton.setText("PC에 저장"); webApp.MainButton.onClick(save); webApp.MainButton.show(); updateMainButton(); }
-    } catch(error) { showError($("fatal"),MISSING + (error.message && error.message !== MISSING ? "\n" + error.message : "")); }
-  }
-  if (webApp) { webApp.ready(); webApp.expand(); }
-  start();
-})();
-</script>
-</body>
-</html>
+(function(){"use strict";const MISSING="PC에서 받은 주문표 정보가 없습니다 · 봇에서 '주문표 열기'로 다시 여세요",$=id=>document.getElementById(id);let snapshot,currentProfile,rows=[],baseline="",lastDeleted=null;const webApp=globalThis.Telegram&&Telegram.WebApp;
+function applyTheme(){document.documentElement.dataset.theme=webApp?(webApp.colorScheme==="dark"?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}function showError(t,m){t.textContent=m;t.classList.remove("hidden");if(t===$("formError")){t.scrollIntoView({block:"center"});if(webApp&&webApp.HapticFeedback)webApp.HapticFeedback.notificationOccurred("error")}}function hide(t){t.classList.add("hidden")}function setEditing(e){$("editor").querySelectorAll("input,select,button").forEach(x=>x.disabled=!e)}function validateRow(r){if(!r.symbol.trim())throw Error("종목을 입력하세요");let p=Number(r.price);if(r.price===""||!Number.isFinite(p)||p<0)throw Error("가격은 0 이상의 숫자여야 합니다");let q=Number(r.base_quantity);if(!Number.isFinite(q)||q<=0)throw Error("기준수량은 0보다 커야 합니다")}function seeds(){return{base:$("baseAmount").value.trim(),mine:$("mySeed").value.trim()}}function key(){let v=seeds();return JSON.stringify({b:v.base,m:v.mine,rows})}function dirty(){let d=baseline!==""&&key()!==baseline;$("dirty").textContent=d?"저장 안 됨":"변경 없음";$("dirty").classList.toggle("changed",d);return d}function fmt(id,out){let r=$(id).value.trim(),n=Number(r);$(out).textContent=r!==""&&Number.isFinite(n)?new Intl.NumberFormat("ko-KR").format(n):""}function clearUndo(){lastDeleted=null;hide($("undo"))}
+function renderRows(){let v=seeds();$("rows").replaceChildren();hide($("seedError"));fmt("baseAmount","baseAmountFmt");fmt("mySeed","mySeedFmt");let b=Number(v.base),m=Number(v.mine);$("seedRatio").textContent=v.base!==""&&v.mine!==""&&Number.isFinite(b)&&Number.isFinite(m)&&b!==0?"× "+String(Math.round(m/b*1000)/1000):"× —";let zeros=0;rows.forEach((r,i)=>{let q;try{q=MiniCore.calculateQuantity(r.base_quantity,v.base,v.mine)}catch(e){q="-";showError($("seedError"),e.message)}if(q===0)zeros++;let c=document.createElement("div");c.className="row";let title=document.createElement("div");title.className="row-title";let s=document.createElement("span");s.textContent=r.symbol;let side=document.createElement("span");side.textContent=r.side;side.className="side-pill "+(r.side==="매수"?"side-buy":"side-sell");title.append(s,side);let quantity=document.createElement("div");quantity.className="quantity"+(q===0?" zero":"");quantity.textContent=q===0?"0주 · 발주 안 함":q+"주";let comp=document.createElement("div");comp.className="computed";let pn=Number(r.price),pt=["시장가","MOO","MOC"].includes(r.order_type)&&pn===0?"":" · $"+pn.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:4});comp.textContent=r.order_type+pt+" · 기준 "+r.base_quantity+"주";let del=document.createElement("button");del.type="button";del.className="remove";del.textContent="삭제";del.setAttribute("aria-label",r.symbol+" "+r.side+" 행 삭제");del.onclick=()=>{lastDeleted={row:rows[i],index:i};rows.splice(i,1);renderRows();$("undo").querySelector("span").textContent=lastDeleted.row.symbol+" "+lastDeleted.row.side+" 행을 삭제했습니다";$("undo").classList.remove("hidden");dirty()};c.append(title,quantity,comp,del);$("rows").append(c)});$("ordersHeading").textContent="주문 "+rows.length+"건 · 0주 "+zeros+"건";dirty()}
+function loadProfile(name){currentProfile=snapshot.profiles.find(p=>p.name===name);if(!currentProfile)throw Error("계정 정보를 찾을 수 없습니다");let live=currentProfile.execution_mode==="live"||currentProfile.execution_mode==="real";$("mode").textContent=live?"실제 주문":"가상 주문";$("mode").className=live?"live":"virtual";$("mode").setAttribute("aria-label","주문 실행 방식: "+$("mode").textContent);let t=currentProfile.manual_table||{},date=t.trade_date||snapshot.trade_date||"";$("tradeDate").textContent=date;let stale=!!(t.trade_date&&snapshot.trade_date&&t.trade_date!==snapshot.trade_date);$("stale").textContent=stale?"지난 거래일("+t.trade_date+") 주문표입니다 · 이대로는 발주되지 않습니다. 확인 후 저장하면 오늘("+snapshot.trade_date+") 주문표로 바뀝니다.":"";$("stale").classList.toggle("hidden",!stale);$("baseAmount").value=t.base_amount==null?"":String(t.base_amount);$("mySeed").value=t.my_seed==null?"":String(t.my_seed);rows=(t.rows||[]).map(r=>({symbol:String(r.symbol||"").toUpperCase(),side:String(r.side||""),order_type:String(r.order_type||""),price:String(r.price==null?"":r.price),base_quantity:String(r.base_quantity==null?"":r.base_quantity)}));$("omitted").classList.toggle("hidden",!currentProfile.rows_omitted);setEditing(!currentProfile.rows_omitted);clearUndo();baseline=key();renderRows();updateMainButton()}function ask(m,cb){if(webApp&&typeof webApp.showConfirm==="function")webApp.showConfirm(m,ok=>{if(ok)cb()});else if(confirm(m))cb()}function updateMainButton(){if(webApp&&webApp.MainButton)(currentProfile&&!currentProfile.rows_omitted?webApp.MainButton.enable():webApp.MainButton.disable())}
+function renderSchedule(){let a=snapshot.schedule||[];$("scheduleSummary").textContent="스케줄 보기 (읽기 전용) · "+a.length+"건";$("schedule").replaceChildren();if(!a.length){$("schedule").textContent=snapshot.truncated?"스케줄은 용량 때문에 생략되었습니다":"표시할 스케줄이 없습니다";return}a.forEach(x=>{let d=document.createElement("div");d.className="schedule-item";let t=document.createElement("span");t.className="schedule-time";t.textContent=String(x.time||"");d.append(t,document.createTextNode("  "+String(x.task||x.name||"")+" · "+String(x.profile||"")+" · 상태 "+String(x.status||"-")));$("schedule").append(d)})}function addRow(){hide($("formError"));let r={symbol:$("symbol").value.trim().toUpperCase(),side:$("side").value,order_type:$("orderType").value,price:$("price").value.trim(),base_quantity:$("baseQuantity").value.trim()};try{validateRow(r);clearUndo();rows.push(r);$("symbol").value=$("price").value=$("baseQuantity").value="";renderRows();$("symbol").focus();if(webApp&&webApp.HapticFeedback)webApp.HapticFeedback.impactOccurred("light")}catch(e){showError($("formError"),e.message)}}
+function save(){hide($("formError"));try{rows.forEach(validateRow);let v=seeds();MiniCore.calculateQuantity(1,v.base,v.mine);let json=JSON.stringify(MiniCore.buildPayload(snapshot,currentProfile.name,v.base,v.mine,rows));if(new TextEncoder().encode(json).length>4096)throw Error("주문표가 너무 큽니다(4096바이트 초과) · 행을 줄이세요");let z=rows.filter(r=>MiniCore.calculateQuantity(r.base_quantity,v.base,v.mine)===0).length,live=currentProfile.execution_mode==="live"||currentProfile.execution_mode==="real",msg=rows.length?currentProfile.name+" ("+(live?"실제 주문":"가상 주문")+")에 "+rows.length+"행을 저장합니다 (0주 "+z+"행). 저장하면 창이 닫히고 봇이 결과를 알려 줍니다.":"주문표를 비웁니다. 저장하면 창이 닫히고 봇이 결과를 알려 줍니다.",send=()=>{clearUndo();if(webApp.MainButton.showProgress)webApp.MainButton.showProgress();webApp.sendData(json)};if(webApp&&typeof webApp.showConfirm==="function")webApp.showConfirm(msg,ok=>{if(ok)send()});else send()}catch(e){showError($("formError"),e.message)}}
+function launchDiag(){const h=String(window.__MERITZ_LAUNCH_HASH__||location.hash||"");const keys=h.replace(/^#/,"").split(/[&#?]/).filter(Boolean).map(p=>{const k=p.split("=")[0];return k==="s"?"s("+(p.length-2)+"자)":k});return "해시 "+h.length+"자 ["+(keys.join(", ")||"없음")+"] · 쿼리 "+String(location.search||"").length+"자 · 화면 v20261212c"}
+async function start(){try{applyTheme();let enc=MiniCore.snapshotParam(window.__MERITZ_LAUNCH_HASH__||location.hash)||MiniCore.snapshotParam(location.search);if(!enc)throw Error(MISSING);snapshot=await MiniCore.decodeSnapshot(enc);if(!snapshot||!Array.isArray(snapshot.profiles)||!snapshot.profiles.length)throw Error(MISSING);let d=new Date(snapshot.generated_at);$("generatedAt").textContent=Number.isNaN(d.valueOf())?String(snapshot.generated_at||""):String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");$("truncated").classList.toggle("hidden",!snapshot.truncated);snapshot.profiles.forEach(p=>{let o=document.createElement("option");o.value=p.name;o.textContent=p.alias?p.name+" · "+p.alias:p.name;$("profile").append(o)});let selected=snapshot.profiles[0].name;$("profile").onchange=function(){let next=this.value;this.value=selected;if(dirty())ask("저장하지 않은 변경이 사라집니다. 계정을 바꿀까요?",()=>{selected=next;this.value=next;loadProfile(next)});else{selected=next;loadProfile(next)}};["baseAmount","mySeed"].forEach(id=>$(id).oninput=renderRows);$("symbol").oninput=function(){this.value=this.value.toUpperCase()};$("add").onclick=addRow;$("undo").querySelector("button").onclick=()=>{if(lastDeleted){rows.splice(lastDeleted.index,0,lastDeleted.row);clearUndo();renderRows()}};document.querySelectorAll("[data-side]").forEach(b=>b.onclick=function(){$("side").value=this.dataset.side;document.querySelectorAll("[data-side]").forEach(x=>{let a=x===b;x.classList.toggle("active",a);x.setAttribute("aria-pressed",String(a))})});renderSchedule();loadProfile(selected);$("app").classList.remove("hidden");let can=webApp&&typeof webApp.sendData==="function"&&webApp.initData;if(!can){showError($("sendUnavailable"),"텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다");if(webApp&&webApp.MainButton)webApp.MainButton.disable()}else{webApp.MainButton.setText("PC에 저장");webApp.MainButton.onClick(save);webApp.MainButton.show();updateMainButton()}}catch(e){showError($("fatal"),MISSING+"\n텔레그램 봇 대화창에서 '메뉴'를 보내면 새 버튼을 받습니다."+(e.message&&e.message!==MISSING?"\n"+e.message:"")+"\n진단: "+launchDiag())}}if(webApp){webApp.ready();webApp.expand();if(typeof webApp.onEvent==="function")webApp.onEvent("themeChanged",applyTheme)}start()})();
+</script></body></html>

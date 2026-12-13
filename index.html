@@ -472,12 +472,13 @@ function loadProfile(name){currentProfile=snapshot.profiles.find(p=>p.name===nam
  rows=(t.rows||[]).map(r=>({symbol:String(r.symbol||"").toUpperCase(),side:String(r.side||""),order_type:String(r.order_type||""),price:String(r.price==null?"":r.price),base_quantity:String(r.base_quantity==null?"":r.base_quantity)}));
  setEditing(!currentProfile.rows_omitted);clearUndo();cancelEdit();hide($("saveError"));
  pEdit={};selMode=currentProfile.mode||"";
- baseline=key();renderRows();drawStrat();renderAcct();renderLink();$("na").value=name;dirty()}
+ baseline=key();renderRows();drawStrat();renderAcct();renderLink();$("profile").value=name;$("na").value=name;dirty()}
 function showTab(v){if(VIEWS.indexOf(v)<0)return;tab=v;if(v==="order"||v==="sched")lastEditTab=v;
  document.querySelectorAll(".tabs [data-v]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
  VIEWS.forEach(k=>{$("v-"+k).hidden=k!==v});hide($("saveError"));
  if(v==="acct")renderAcct();if(v==="link")renderLink();if(v==="sched")renderSchedule();refreshSendUnavailable();refreshMain()}
-function viewParam(hash){const text=String(hash||"").replace(/^[#?]/,"");for(const part of text.split(/[&#?]/)){if(part.slice(0,5)==="view=")return part.slice(5)}return ""}
+function launchParam(hash,name){const text=String(hash||"").replace(/^[#?]/,"");for(const part of text.split(/[&#?]/)){if(part.slice(0,name.length+1)===name+"=")return decodeURIComponent(part.slice(name.length+1))}return ""}
+function initialProfile(profiles,requested){if(requested&&!profiles.some(p=>p.name===requested))throw Error("요청한 계정 '"+requested+"'을(를) 찾을 수 없습니다");return requested||profiles[0].name}
 function launchDiag(){const h=String(window.__MERITZ_LAUNCH_HASH__||location.hash||"");const keys=h.replace(/^#/,"").split(/[&#?]/).filter(Boolean).map(p=>{const k=p.split("=")[0];return k==="s"?"s("+(p.length-2)+"자)":k});return "해시 "+h.length+"자 ["+(keys.join(", ")||"없음")+"] · 쿼리 "+String(location.search||"").length+"자 · 화면 v2(5탭)"}
 async function start(){try{applyTheme();
  let launch=window.__MERITZ_LAUNCH_HASH__||location.hash;
@@ -486,7 +487,8 @@ async function start(){try{applyTheme();
  let d=new Date(snapshot.generated_at);$("generatedAt").textContent=Number.isNaN(d.valueOf())?String(snapshot.generated_at||""):String(d.getMonth()+1).padStart(2,"0")+"/"+String(d.getDate()).padStart(2,"0")+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
  $("truncated").classList.toggle("hidden",!snapshot.truncated);
  snapshot.profiles.forEach(p=>{let label=p.alias?p.name+" · "+p.alias:p.name;for(const id of ["profile","na"]){let o=document.createElement("option");o.value=p.name;o.textContent=label;$(id).append(o)}});
- let selected=snapshot.profiles[0].name;
+ let requested=launchParam(launch,"profile")||launchParam(location.search,"profile");
+ let selected=initialProfile(snapshot.profiles,requested);
  $("profile").onchange=function(){let next=this.value;this.value=selected;if(profileBoundDirty())ask("저장하지 않은 변경이 사라집니다. 계정을 바꿀까요?",()=>{selected=next;this.value=next;loadProfile(next)});else{selected=next;loadProfile(next)}};
  ["baseAmount","mySeed"].forEach(id=>$(id).oninput=renderRows);$("baseQuantity").oninput=calcPreview;$("symbol").oninput=function(){this.value=this.value.toUpperCase()};
  $("add").onclick=addRow;$("cancel").onclick=cancelEdit;
@@ -500,7 +502,7 @@ async function start(){try{applyTheme();
  $("addJob").onclick=()=>{hide($("saveError"));let t=$("nt").value;if(!t){showError($("saveError"),"추가할 시각을 입력하세요");return}sAdd.push({profile:$("na").value,time:t});renderSchedule();dirty()};
  $("acClose").onclick=()=>{if(webApp&&typeof webApp.close==="function")webApp.close()};
  renderSchedule();loadProfile(selected);$("app").classList.remove("hidden");
- let view=viewParam(launch)||viewParam(location.search);if(VIEWS.indexOf(view)>=0&&view!=="order")showTab(view);
+ let view=launchParam(launch,"view")||launchParam(location.search,"view");if(VIEWS.indexOf(view)>=0&&view!=="order")showTab(view);
  if(!canSend()){refreshSendUnavailable();if(webApp&&webApp.MainButton)webApp.MainButton.disable()}else{webApp.MainButton.setText("PC에 저장");webApp.MainButton.onClick(save);webApp.MainButton.show();refreshMain()}
  }catch(e){showError($("fatal"),MISSING+"\n텔레그램 봇 대화창에서 '메뉴'를 보내면 새 버튼을 받습니다."+(e.message&&e.message!==MISSING?"\n"+e.message:"")+"\n진단: "+launchDiag())}}
 if(webApp){webApp.ready();webApp.expand();if(typeof webApp.onEvent==="function")webApp.onEvent("themeChanged",applyTheme)}start()})();

@@ -375,7 +375,7 @@ function otherDirty(kind){
  if(kind==="schedule")return tableDirty()||strategyDirty();
  return tableDirty()||scheduleDirty()||Object.keys(pEdit).some(m=>m!==selMode)}
 function ask(m,cb){if(webApp&&typeof webApp.showConfirm==="function")webApp.showConfirm(m,ok=>{if(ok)cb()});else if(confirm(m))cb()}
-function canSend(){return !!(webApp&&typeof webApp.sendData==="function"&&webApp.initData)}
+function canSend(){return !!(webApp&&typeof webApp.sendData==="function"&&typeof webApp.platform==="string"&&webApp.platform&&webApp.platform!=="unknown"&&webApp.initData==="")}
 function refreshMain(){
  if(!webApp||!webApp.MainButton||!canSend())return;
  if(tab!=="order"&&tab!=="sched"){webApp.MainButton.hide();return}

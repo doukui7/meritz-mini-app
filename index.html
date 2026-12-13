@@ -67,7 +67,7 @@ h2:first-child{margin-top:4px}
 .item .act{grid-column:1/-1;display:flex;gap:6px}
 .item .act button{background:none;border:1px solid var(--line);border-radius:8px;color:var(--mut);font:inherit;font-size:14px;min-height:44px;min-width:56px;padding:0 12px;cursor:pointer}
 .item .act button.remove{color:var(--bad)}
-#rows:empty:after{content:"아직 추가한 주문이 없습니다 · 아래에서 행을 추가하세요";display:block;border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mut)}
+#rows:empty:after{content:"아직 추가한 주문이 없습니다 · 위에서 행을 추가하세요";display:block;border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mut)}
 #undo{display:flex;min-height:52px;margin-top:8px;padding:4px 4px 4px 12px;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #undo span{flex:1;font-size:14px}
 #undo button{min-width:72px;min-height:44px;color:var(--acc);font:inherit;font-weight:800;background:transparent;border:0;cursor:pointer}
@@ -126,7 +126,7 @@ pre{background:var(--card);border-radius:12px;padding:12px;font-size:13px;max-he
 .steps span{color:var(--mut);font-size:15px}
 .faq{display:block;margin:0}
 .faq dt{font-weight:700;margin-top:10px;color:var(--ink);font-size:16px}.faq dd{margin:2px 0 8px;color:var(--mut);font-size:15px;font-weight:400}
-@media(max-width:480px){.job{grid-template-columns:142px minmax(0,1fr)}.job .badge{grid-column:2;justify-self:start}}
+@media(max-width:480px){.job{grid-template-columns:170px minmax(0,1fr)}.job .badge{grid-column:2;justify-self:start}}
 @media(max-width:360px){header{padding-left:10px;padding-right:10px}main{padding-left:10px;padding-right:10px}.row .c2,.row .c3{grid-column:span 6}.calc,.fb{grid-column:span 6}.ratio b{font-size:28px}.tabs button{font-size:14px}.pform{grid-template-columns:minmax(0,1fr)}.symrow{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.tabs button{transition:color .15s,border-color .15s}}
 </style></head><body><div id="fatal" class="error hidden" role="alert"></div><div id="app" class="app hidden">
@@ -167,7 +167,7 @@ pre{background:var(--card);border-radius:12px;padding:12px;font-size:13px;max-he
 <section id="v-sched" hidden>
 <h2 id="scheduleSummary">오늘 스케줄 · 0건</h2><div id="schedOmitted" class="banner hidden">일부만 표시 · 용량 때문에 스케줄 목록이 생략되었습니다</div><div class="sched" id="schedule"></div>
 <h2>스케줄 추가</h2>
-<div class="row"><div class="c2"><label for="nt">시각 (KST)</label><input id="nt" type="time" value="22:20"></div><div class="c2"><label for="na">계정</label><select id="na"></select></div><div class="c2"><label>작업</label><input value="시트주문" disabled></div></div>
+<div class="row"><div style="grid-column:1/-1"><label for="nt">시각 (KST)</label><input id="nt" type="time" value="22:20"></div><div class="c3"><label for="na">계정</label><select id="na"></select></div><div class="c3"><label>작업</label><input value="시트주문" disabled></div></div>
 <button type="button" class="btn" id="addJob" style="width:100%">스케줄 추가</button>
 <p class="note">휴대폰에서는 시트주문 스케줄만 추가하고, 수동 스케줄의 시각만 바꿉니다. 자동 행과 삭제, 실제/가상 전환은 PC에서만 합니다. 저장은 텔레그램 하단의 'PC에 저장' 버튼으로 합니다.</p>
 </section>
@@ -376,6 +376,7 @@ function otherDirty(kind){
  return tableDirty()||scheduleDirty()||Object.keys(pEdit).some(m=>m!==selMode)}
 function ask(m,cb){if(webApp&&typeof webApp.showConfirm==="function")webApp.showConfirm(m,ok=>{if(ok)cb()});else if(confirm(m))cb()}
 function canSend(){return !!(webApp&&typeof webApp.sendData==="function"&&typeof webApp.platform==="string"&&webApp.platform&&webApp.platform!=="unknown"&&webApp.initData==="")}
+function refreshSendUnavailable(){$("sendUnavailable").classList.toggle("hidden",canSend()||tab!=="order"&&tab!=="sched")}
 function refreshMain(){
  if(!webApp||!webApp.MainButton||!canSend())return;
  if(tab!=="order"&&tab!=="sched"){webApp.MainButton.hide();return}
@@ -475,7 +476,7 @@ function loadProfile(name){currentProfile=snapshot.profiles.find(p=>p.name===nam
 function showTab(v){if(VIEWS.indexOf(v)<0)return;tab=v;if(v==="order"||v==="sched")lastEditTab=v;
  document.querySelectorAll(".tabs [data-v]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));
  VIEWS.forEach(k=>{$("v-"+k).hidden=k!==v});hide($("saveError"));
- if(v==="acct")renderAcct();if(v==="link")renderLink();if(v==="sched")renderSchedule();refreshMain()}
+ if(v==="acct")renderAcct();if(v==="link")renderLink();if(v==="sched")renderSchedule();refreshSendUnavailable();refreshMain()}
 function viewParam(hash){const text=String(hash||"").replace(/^[#?]/,"");for(const part of text.split(/[&#?]/)){if(part.slice(0,5)==="view=")return part.slice(5)}return ""}
 function launchDiag(){const h=String(window.__MERITZ_LAUNCH_HASH__||location.hash||"");const keys=h.replace(/^#/,"").split(/[&#?]/).filter(Boolean).map(p=>{const k=p.split("=")[0];return k==="s"?"s("+(p.length-2)+"자)":k});return "해시 "+h.length+"자 ["+(keys.join(", ")||"없음")+"] · 쿼리 "+String(location.search||"").length+"자 · 화면 v2(5탭)"}
 async function start(){try{applyTheme();
@@ -500,7 +501,7 @@ async function start(){try{applyTheme();
  $("acClose").onclick=()=>{if(webApp&&typeof webApp.close==="function")webApp.close()};
  renderSchedule();loadProfile(selected);$("app").classList.remove("hidden");
  let view=viewParam(launch)||viewParam(location.search);if(VIEWS.indexOf(view)>=0&&view!=="order")showTab(view);
- if(!canSend()){showError($("sendUnavailable"),"텔레그램 하단 '주문표 열기' 버튼으로 열어야 저장할 수 있습니다");if(webApp&&webApp.MainButton)webApp.MainButton.disable()}else{webApp.MainButton.setText("PC에 저장");webApp.MainButton.onClick(save);webApp.MainButton.show();refreshMain()}
+ if(!canSend()){refreshSendUnavailable();if(webApp&&webApp.MainButton)webApp.MainButton.disable()}else{webApp.MainButton.setText("PC에 저장");webApp.MainButton.onClick(save);webApp.MainButton.show();refreshMain()}
  }catch(e){showError($("fatal"),MISSING+"\n텔레그램 봇 대화창에서 '메뉴'를 보내면 새 버튼을 받습니다."+(e.message&&e.message!==MISSING?"\n"+e.message:"")+"\n진단: "+launchDiag())}}
 if(webApp){webApp.ready();webApp.expand();if(typeof webApp.onEvent==="function")webApp.onEvent("themeChanged",applyTheme)}start()})();
 </script></body></html>
